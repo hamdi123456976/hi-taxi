@@ -56,10 +56,20 @@ jobs:
 
       - name: Add GPS & Notification permissions
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            sed -i 's|</manifest>|    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>|' "$MANIFEST"
-          fi
+          python3 - << 'PY'
+          import os
+          p = "android/app/src/main/AndroidManifest.xml"
+          if os.path.exists(p):
+              txt = open(p).read()
+              perms = (
+                  '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n'
+                  '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n'
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
+              )
+              if "ACCESS_FINE_LOCATION" not in txt:
+                  txt = txt.replace("</manifest>", perms + "</manifest>", 1)
+                  open(p, "w").write(txt)
+          PY
 
       - name: Apply Hi Taxi sky-blue icon
         run: |
