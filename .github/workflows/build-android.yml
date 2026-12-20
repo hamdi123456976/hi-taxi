@@ -1,0 +1,87 @@
+name: Build Hi Taxi Android (APK & AAB)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare web assets & Capacitor project
+        run: |
+          mkdir -p www
+          cp -f index.html manifest.json sw.js icon-192.png icon-512.png privacy-policy.html www/ 2>/dev/null || true
+          cat > package.json << 'PKG'
+          {
+            "name": "hi-taxi",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.2.0",
+              "@capacitor/android": "^6.2.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.2.0"
+            }
+          }
+          PKG
+          cat > capacitor.config.json << 'CAP'
+          {
+            "appId": "com.hitaxi.app",
+            "appName": "Hi Taxi",
+            "webDir": "www",
+            "server": { "androidScheme": "https" }
+          }
+          CAP
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply Hi Taxi sky-blue icon
+        run: |
+          if [ -f icon-512.png ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp -f icon-512.png "$dir/ic_launcher.png"
+                cp -f icon-512.png "$dir/ic_launcher_round.png"
+                cp -f icon-512.png "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
+      - name: Build APK & AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hi-Taxi-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload AAB (Google Play)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hi-Taxi-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
