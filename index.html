@@ -356,6 +356,67 @@
       border-color: rgba(255, 255, 255, 0.9) !important;
       box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45) !important;
     }
+
+    /* === LIQUID GLASS DARK MODE (Mode Sombre) === */
+    body.dark-mode {
+      color: #f1f5f9;
+      background:
+        radial-gradient(900px 620px at 8% -8%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 60%),
+        radial-gradient(760px 540px at 96% 12%, rgba(14, 165, 233, 0.18) 0%, rgba(14, 165, 233, 0) 58%),
+        linear-gradient(160deg, #061322 0%, #0b1e33 50%, #081726 100%);
+    }
+    body.dark-mode .glass-header,
+    body.dark-mode .glass-panel,
+    body.dark-mode .glass-mobile-nav {
+      background: linear-gradient(180deg, rgba(10, 26, 44, 0.84) 0%, rgba(8, 20, 35, 0.78) 100%) !important;
+      border-color: rgba(148, 163, 184, 0.18) !important;
+      box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      color: #f1f5f9;
+    }
+    body.dark-mode .glass-auth-card,
+    body.dark-mode .glass-modal {
+      background: linear-gradient(165deg, rgba(12, 30, 52, 0.90) 0%, rgba(8, 21, 37, 0.88) 100%) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #f1f5f9;
+    }
+    body.dark-mode .glass-segmented {
+      background: rgba(15, 23, 42, 0.56) !important;
+      border-color: rgba(148, 163, 184, 0.20) !important;
+    }
+    body.dark-mode .glass-pill {
+      background: rgba(10, 26, 44, 0.84) !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode #panel-content .bg-white,
+    body.dark-mode #panel-content .bg-slate-50,
+    body.dark-mode #panel-content .bg-slate-100 {
+      background-color: rgba(15, 34, 58, 0.72) !important;
+      border-color: rgba(148, 163, 184, 0.20) !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800 { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-500,
+    body.dark-mode .text-slate-400 { color: #94a3b8 !important; }
+    body.dark-mode #panel-content select,
+    body.dark-mode #panel-content input[type="text"],
+    body.dark-mode #panel-content input[type="email"],
+    body.dark-mode #panel-content input[type="number"],
+    body.dark-mode #panel-content input[type="date"],
+    body.dark-mode #auth-card input,
+    body.dark-mode #auth-card select {
+      background-color: rgba(15, 34, 58, 0.88) !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f8fafc !important;
+    }
+    body.dark-mode .leaflet-container {
+      background-color: #0b1e33;
+    }
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-100 { border-color: rgba(148, 163, 184, 0.18) !important; }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -395,6 +456,9 @@
 
     <!-- Language & Role Switcher -->
     <div class="flex items-center gap-2">
+      <button type="button" id="theme-toggle-btn" title="Dark / Light Mode" class="w-8 h-8 rounded-2xl glass-segmented flex items-center justify-center text-slate-700 hover:text-sky-600 transition text-sm">
+        <span id="theme-icon">🌙</span>
+      </button>
       <button type="button" id="notif-toggle-btn" title="Enable Notifications" class="w-8 h-8 rounded-2xl glass-segmented flex items-center justify-center text-slate-700 hover:text-sky-600 transition">
         <i data-lucide="bell" class="w-4 h-4"></i>
       </button>
@@ -1784,25 +1848,41 @@
     // 4. TOAST & MODAL HELPERS
     // =========================================================================
     // Real Browser / PWA / Android Notifications
-    function sendSystemNotification(title, body) {
+    function sendSystemNotification(title, body, options = {}) {
       try {
+        // When Driver is OFFLINE, mute incoming ride alerts & notifications
+        if (state.role === 'driver' && !state.driverOnline && !options.allowOffline) return;
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const payload = {
+          body,
+          icon: './icon-192.png',
+          badge: './icon-192.png',
+          vibrate: [200, 100, 200],
+          tag: options.tag || 'hi-taxi-alert',
+          renotify: true,
+          data: { url: './' }
+        };
         if (navigator.serviceWorker && navigator.serviceWorker.ready) {
           navigator.serviceWorker.ready.then(reg => {
-            reg.showNotification(title, {
-              body,
-              icon: './icon-192.png',
-              badge: './icon-192.png',
-              tag: 'hi-taxi-alert',
-              renotify: true
-            }).catch(() => {});
+            reg.showNotification(title, payload).catch(() => {});
           }).catch(() => {
-            new Notification(title, { body, icon: './icon-192.png' });
+            new Notification(title, payload);
           });
         } else {
-          new Notification(title, { body, icon: './icon-192.png' });
+          new Notification(title, payload);
         }
       } catch (e) {}
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-mode', !!dark);
+      const ic = document.getElementById('theme-icon');
+      if (ic) ic.textContent = dark ? '☀️' : '🌙';
+      try { localStorage.setItem('hi_taxi_dark', dark ? '1' : '0'); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.body.classList.contains('dark-mode'));
     }
 
     function requestNotificationPermission() {
@@ -1839,21 +1919,28 @@
         return;
       }
       showToast('Starting live GPS tracking...', 'info');
+      let firstGpsFix = true;
       gpsWatchId = navigator.geolocation.watchPosition(
         (pos) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
           if (btn) btn.classList.add('gps-live-active');
-          state.customPickup = {
+          state.pickupCustom = {
             id: 'gps-live',
-            name: `GPS Live (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+            name: `My Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
             zone: 'Live GPS',
             lat,
             lng
           };
-          updateMapRoute(false);
+          // Zoom map to fit BOTH My Location AND Dropoff Location with live OSRM street route
+          updateMapRoute(firstGpsFix);
+          if (firstGpsFix) {
+            showToast('Map updated: My Location & Dropoff shown!', 'success');
+            if (state.tab === 'ride' && state.role === 'rider') renderPanel();
+            firstGpsFix = false;
+          }
           const pill = document.getElementById('pill-rate-live');
-          if (pill) pill.textContent = `${getDynamicPerKmRate().toFixed(3)} DT/km`;
+          if (pill) pill.textContent = `${getDynamicPerKmRate().toFixed(3)} DT/km${isLateNightHour() ? ' · 🌙 ×1.5' : ''}`;
         },
         () => {
           gpsWatchId = null;
@@ -3050,22 +3137,33 @@
           </div>
         ` : ''}
 
-        <!-- Driver Card -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white font-black text-base flex items-center justify-center shadow-sm">
-              ${t.driver.name.split(' ').map(s => s[0]).slice(0, 2).join('')}
+        <!-- Driver Card (Photo + Full Name + Phone Number) -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${(t.driver.photo || (typeof docPreviewUrls !== 'undefined' && docPreviewUrls.selfie))
+                ? `<img src="${t.driver.photo || docPreviewUrls.selfie}" alt="${t.driver.fullName || t.driver.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm shrink-0" />`
+                : `<div class="w-14 h-14 rounded-2xl bg-sky-600 text-white font-black text-base flex items-center justify-center shadow-sm shrink-0">${(t.driver.fullName || t.driver.name).split(' ').map(s => s[0]).slice(0, 2).join('')}</div>`
+              }
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-slate-900 truncate">${t.driver.fullName || t.driver.name}</div>
+                <div class="text-xs text-slate-600 font-medium">★ ${t.driver.rating} · ${t.driver.car}</div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  ${t.driver.plate ? `<span class="inline-block px-2 py-0.5 rounded bg-white border border-slate-300 font-mono text-[10px] font-bold text-slate-800">${t.driver.plate}</span>` : ''}
+                  ${t.driver.phone ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-[10px] font-bold text-sky-700">📞 ${t.driver.phone}</span>` : ''}
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="font-extrabold text-sm text-slate-900">${t.driver.name}</div>
-              <div class="text-xs text-slate-500">★ ${t.driver.rating} · ${t.driver.car}</div>
-              <div class="inline-block mt-1 px-2 py-0.5 rounded bg-white border border-slate-300 font-mono text-[11px] font-bold text-slate-800">${t.driver.plate}</div>
+            <div class="text-right shrink-0">
+              <div class="text-base font-black text-slate-900">${t.price.toFixed(1)} TND</div>
+              <div class="text-[10px] font-semibold uppercase text-sky-700">${t.mode} · ${t.payment}</div>
             </div>
           </div>
-          <div class="text-right">
-            <div class="text-base font-black text-slate-900">${t.price.toFixed(1)} TND</div>
-            <div class="text-[10px] font-semibold uppercase text-sky-700">${t.mode} · ${t.payment}</div>
-          </div>
+          ${t.driver.phone ? `
+            <a href="tel:${t.driver.phone.replace(/\s+/g, '')}" class="w-full py-2 rounded-xl bg-sky-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:bg-sky-700 transition">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Call ${t.driver.fullName || t.driver.name} (${t.driver.phone})
+            </a>
+          ` : ''}
         </div>
 
         <!-- Route Summary -->
@@ -3880,6 +3978,13 @@
           return;
         }
         state.driverOnline = !state.driverOnline;
+          if (!state.driverOnline && gpsWatchId !== null) {
+            navigator.geolocation.clearWatch(gpsWatchId);
+            gpsWatchId = null;
+            const gbtn = document.getElementById('gps-pickup-btn');
+            if (gbtn) gbtn.classList.remove('gps-live-active');
+          }
+          sendSystemNotification('Hi Taxi Driver', state.driverOnline ? 'You are now ONLINE — ready to receive rides!' : 'You are now OFFLINE — rides & notifications paused.', { allowOffline: true, tag: 'driver-status' });
         renderPanel();
       });
       document.getElementById('refresh-req-btn')?.addEventListener('click', () => {
@@ -4331,6 +4436,8 @@
       document.getElementById('gps-pickup-btn').addEventListener('click', toggleLiveGpsTracking);
       const nBtn = document.getElementById('notif-toggle-btn');
       if (nBtn) nBtn.addEventListener('click', requestNotificationPermission);
+      const tBtn = document.getElementById('theme-toggle-btn');
+      if (tBtn) tBtn.addEventListener('click', toggleTheme);
       document.getElementById('recenter-map-btn').addEventListener('click', () => {
         updateMapRoute(true);
       });
@@ -4346,6 +4453,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      try { if (localStorage.getItem('hi_taxi_dark') === '1') applyTheme(true); } catch (e) {}
       syncBidDefaults();
       initEvents();
       applyLanguage(state.lang);
