@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hi Taxi — Ride &amp; Bid across Tunisia</title>
-  <meta name="theme-color" content="#0284c7" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Book instant rides or bid your fare across all 24 Tunisian governorates in Arabic, French, and English." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -325,6 +325,37 @@
       border: 3px solid #ffffff;
       box-shadow: 0 5px 16px rgba(14, 165, 233, 0.60);
     }
+
+    /* Multi-layer glowing heat-zone label badges */
+    .heat-zone-badge {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.88), rgba(234, 88, 12, 0.88));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 9999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .heat-zone-badge.med {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.86), rgba(245, 158, 11, 0.86));
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.36);
+    }
+    @keyframes heatPulse {
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .heat-pulse { animation: heatPulse 2.4s ease-in-out infinite; }
+    .gps-live-active {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45) !important;
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -364,6 +395,9 @@
 
     <!-- Language & Role Switcher -->
     <div class="flex items-center gap-2">
+      <button type="button" id="notif-toggle-btn" title="Enable Notifications" class="w-8 h-8 rounded-2xl glass-segmented flex items-center justify-center text-slate-700 hover:text-sky-600 transition">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+      </button>
       <div class="flex items-center glass-segmented p-0.5 rounded-2xl" id="lang-switcher">
         <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-sm">EN</button>
         <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition text-slate-500 hover:text-slate-800">FR</button>
@@ -421,6 +455,8 @@
         <span class="flex items-center gap-1.5"><i data-lucide="route" class="w-3.5 h-3.5 text-sky-400"></i> <span id="pill-distance">-- km</span></span>
         <span class="w-px h-3 bg-slate-700"></span>
         <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i> <span id="pill-duration">-- min</span></span>
+        <span class="w-px h-3 bg-slate-700"></span>
+        <span class="flex items-center gap-1 text-amber-300 font-bold"><span id="pill-rate-live">0.900 DT/km</span></span>
         <span class="w-px h-3 bg-slate-700 hidden sm:inline-block"></span>
         <span class="hidden sm:flex items-center gap-1.5 text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> <span id="pill-drivers">0 live drivers</span></span>
       </div>
@@ -1584,17 +1620,60 @@
       const rush = state.surgeRushManual !== null ? state.surgeRushManual : isClockRushHour();
       if (rush) reasons.push({ key: 'rush', label: tr('surgeRush'), icon: '⏰' });
       if (isAirportPickup()) reasons.push({ key: 'airport', label: tr('surgeAirport'), icon: '✈' });
+      if (isLateNightHour()) reasons.push({ key: 'night', label: 'Night (21:00+) ×1.5', icon: '🌙' });
       return reasons;
     }
 
+    function isLateNightHour() {
+      const now = new Date();
+      const h = now.getHours() + now.getMinutes() / 60;
+      return h >= 21 || h < 5.5; // 9:00 PM (21:00) – 05:30 AM => ×1.5 night tariff
+    }
+
+    function getPickupDemandLevel() {
+      const p = getLoc('pickup');
+      if (!p || !Array.isArray(HIGH_DEMAND_ZONES)) return 'normal';
+      let best = 'normal';
+      for (const z of HIGH_DEMAND_ZONES) {
+        const dKm = haversineKm(p, { lat: z.lat, lng: z.lng });
+        if (dKm * 1000 <= z.radius * 1.15) {
+          if (z.level === 'high') return 'high';
+          best = 'med';
+        }
+      }
+      return best;
+    }
+
+    // Dynamic per-km rate strictly between 0.900 and 1.500 TND/km based on offer/demand & time
+    function getDynamicPerKmRate(tierId = 'economy') {
+      let rate = 0.900;
+      const rush = state.surgeRushManual !== null ? state.surgeRushManual : isClockRushHour();
+      if (rush) rate += 0.250;
+      else if (isLateNightHour()) rate += 0.180;
+      else {
+        const h = new Date().getHours();
+        if (h >= 12 && h <= 14) rate += 0.060;
+      }
+      if (state.surgeRain) rate += 0.180;
+      if (isAirportPickup()) rate += 0.150;
+      const dLevel = getPickupDemandLevel();
+      if (dLevel === 'high') rate += 0.120;
+      else if (dLevel === 'med') rate += 0.060;
+      // Subtle tier adjustment while keeping the km rate strictly within [0.900, 1.500] TND
+      if (tierId === 'comfort') rate += 0.080;
+      if (tierId === 'moto') rate -= 0.050;
+      return Number(Math.min(1.500, Math.max(0.900, rate)).toFixed(3));
+    }
+
     function getSurgeMultiplier() {
-      return getActiveSurgeReasons().length > 0 ? 1.5 : 1;
+      return Number((getDynamicPerKmRate('economy') / 0.900).toFixed(2));
     }
 
     function computeTierFare(tierId, distanceKm) {
       const t = VEHICLE_TIERS.find(v => v.id === tierId) || VEHICLE_TIERS[0];
-      const mult = getSurgeMultiplier();
-      const raw = (t.base + distanceKm * t.perKm) * mult;
+      const perKm = getDynamicPerKmRate(tierId);
+      const nightMult = isLateNightHour() ? 1.5 : 1;
+      const raw = (t.base + distanceKm * perKm) * nightMult;
       return Math.round(raw * 2) / 2; // round to nearest 0.5 TND
     }
 
@@ -1704,6 +1783,87 @@
         // =========================================================================
     // 4. TOAST & MODAL HELPERS
     // =========================================================================
+    // Real Browser / PWA / Android Notifications
+    function sendSystemNotification(title, body) {
+      try {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            reg.showNotification(title, {
+              body,
+              icon: './icon-192.png',
+              badge: './icon-192.png',
+              tag: 'hi-taxi-alert',
+              renotify: true
+            }).catch(() => {});
+          }).catch(() => {
+            new Notification(title, { body, icon: './icon-192.png' });
+          });
+        } else {
+          new Notification(title, { body, icon: './icon-192.png' });
+        }
+      } catch (e) {}
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('Notifications not supported on this browser.', 'info');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        const btn = document.getElementById('notif-toggle-btn');
+        if (perm === 'granted') {
+          if (btn) btn.classList.add('text-sky-600');
+          showToast('Notifications enabled!', 'success');
+          sendSystemNotification('Hi Taxi', 'Live ride & demand notifications are now ON.');
+        } else {
+          showToast('Notifications permission denied.', 'info');
+        }
+      }).catch(() => {
+        showToast('Could not enable notifications.', 'info');
+      });
+    }
+
+    let gpsWatchId = null;
+    function toggleLiveGpsTracking() {
+      if (!('geolocation' in navigator)) {
+        showToast('GPS is not supported on this device.', 'error');
+        return;
+      }
+      const btn = document.getElementById('gps-pickup-btn');
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+        if (btn) btn.classList.remove('gps-live-active');
+        showToast('Live GPS tracking paused.', 'info');
+        return;
+      }
+      showToast('Starting live GPS tracking...', 'info');
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (btn) btn.classList.add('gps-live-active');
+          state.customPickup = {
+            id: 'gps-live',
+            name: `GPS Live (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+            zone: 'Live GPS',
+            lat,
+            lng
+          };
+          updateMapRoute(false);
+          const pill = document.getElementById('pill-rate-live');
+          if (pill) pill.textContent = `${getDynamicPerKmRate().toFixed(3)} DT/km`;
+        },
+        () => {
+          gpsWatchId = null;
+          if (btn) btn.classList.remove('gps-live-active');
+          useMyGpsLocation();
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
+      );
+    }
+
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -1715,6 +1875,7 @@
       el.className = `${colors} px-3.5 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto animate-in`;
       el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
       container.appendChild(el);
+      if (type !== 'info') sendSystemNotification('Hi Taxi', msg);
       if (window.lucide) lucide.createIcons({ nodes: [el] });
       setTimeout(() => {
         el.style.opacity = '0';
@@ -1893,23 +2054,37 @@
 
       HIGH_DEMAND_ZONES.forEach(z => {
         const isHigh = z.level === 'high';
-        const outer = L.circle([z.lat, z.lng], {
-          radius: z.radius,
-          color: isHigh ? '#dc2626' : '#f97316',
-          weight: 2,
-          opacity: 0.75,
-          fillColor: isHigh ? '#ef4444' : '#fb923c',
-          fillOpacity: isHigh ? 0.34 : 0.22
+        const zoneRate = Math.min(1.500, Math.max(0.900, 0.900 + (isHigh ? 0.420 : 0.220) + (state.surgeRain ? 0.120 : 0))).toFixed(3);
+        // 3-layer soft radial heat aura (yellow/amber -> orange -> crimson core)
+        const aura = L.circle([z.lat, z.lng], {
+          radius: z.radius * 1.45,
+          stroke: false,
+          fillColor: isHigh ? '#fb923c' : '#facc15',
+          fillOpacity: isHigh ? 0.16 : 0.13
         }).addTo(map);
-        const inner = L.circle([z.lat, z.lng], {
+        const mid = L.circle([z.lat, z.lng], {
+          radius: z.radius * 0.95,
+          stroke: false,
+          fillColor: isHigh ? '#f97316' : '#fb923c',
+          fillOpacity: isHigh ? 0.26 : 0.20
+        }).addTo(map);
+        const core = L.circle([z.lat, z.lng], {
           radius: z.radius * 0.48,
           stroke: false,
-          fillColor: '#dc2626',
-          fillOpacity: isHigh ? 0.45 : 0.28
+          fillColor: isHigh ? '#dc2626' : '#ea580c',
+          fillOpacity: isHigh ? 0.42 : 0.28
         }).addTo(map);
-        const label = `${z.name} — ${isHigh ? tr('demandHigh') : tr('demandMed')}${z.mult > 1 ? ' (×1.5)' : ''}`;
-        outer.bindTooltip(label, { direction: 'top' });
-        demandZoneLayers.push(outer, inner);
+        const badgeIcon = L.divIcon({
+          className: '',
+          html: `<div class="heat-zone-badge ${isHigh ? 'heat-pulse' : 'med'}">${isHigh ? '🔥' : '⚡'} ${zoneRate} DT/km</div>`,
+          iconSize: [96, 22],
+          iconAnchor: [48, 11]
+        });
+        const badge = L.marker([z.lat, z.lng], { icon: badgeIcon, interactive: true }).addTo(map);
+        const label = `${z.name} — ${isHigh ? tr('demandHigh') : tr('demandMed')} (${zoneRate} DT/km)`;
+        badge.bindTooltip(label, { direction: 'top' });
+        aura.bindTooltip(label, { direction: 'top' });
+        demandZoneLayers.push(aura, mid, core, badge);
       });
     }
 
@@ -4153,7 +4328,9 @@
       document.getElementById('toggle-layer-btn').addEventListener('click', () => {
         setBaseLayer(state.mapLayer === 'street' ? 'satellite' : 'street');
       });
-      document.getElementById('gps-pickup-btn').addEventListener('click', useMyGpsLocation);
+      document.getElementById('gps-pickup-btn').addEventListener('click', toggleLiveGpsTracking);
+      const nBtn = document.getElementById('notif-toggle-btn');
+      if (nBtn) nBtn.addEventListener('click', requestNotificationPermission);
       document.getElementById('recenter-map-btn').addEventListener('click', () => {
         updateMapRoute(true);
       });

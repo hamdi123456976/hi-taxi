@@ -1,0 +1,8 @@
+{
+  "appId": "com.hitaxi.app",
+  "appName": "Hi Taxi",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

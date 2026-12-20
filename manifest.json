@@ -1,17 +1,18 @@
 {
-  "id": "com.hitaxi.app",
-  "name": "Hi Taxi",
-  "short_name": "Hi Taxi",
-  "description": "Book instant rides or bid your fare across all 24 Tunisian governorates in Arabic, French, and English.",
-  "start_url": "/",
-  "scope": "/",
+  "id": "./",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f8fafc",
-  "theme_color": "#0284c7",
-  "lang": "en",
-  "dir": "auto",
-  "categories": ["travel", "navigation"],
+  "name": "Hi Taxi",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "Hi Taxi",
+  "start_url": "./",
+  "theme_color": "#ffffff",
+  "categories": [
+    "transportation"
+  ],
+  "description": "Book instant rides or bid your fare across all 24 Tunisian governorates in Arabic, French, and English.",
   "icons": [
     {
       "src": "./icon-192.png",
