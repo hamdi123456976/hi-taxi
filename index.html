@@ -18,7 +18,7 @@
       --glass-bg: rgba(255, 255, 255, 0.72);
       --glass-bg-strong: rgba(255, 255, 255, 0.84);
       --glass-bg-subtle: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.85);
       --glass-border-soft: rgba(148, 163, 184, 0.24);
       --glass-shadow: 0 18px 44px -18px rgba(14, 165, 233, 0.24), 0 8px 20px -10px rgba(15, 23, 42, 0.10);
       --glass-shadow-sm: 0 6px 18px -6px rgba(14, 165, 233, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
@@ -46,8 +46,8 @@
     .liquid-auth-bg {
       position: relative;
       background:
-        radial-gradient(620px 520px at 14% 18%, rgba(56, 189, 248, 0.45) 0%, rgba(56, 189, 248, 0) 62%),
-        radial-gradient(540px 480px at 86% 24%, rgba(14, 165, 233, 0.42) 0%, rgba(14, 165, 233, 0) 60%),
+        radial-gradient(620px 520px at 15% 18%, rgba(56, 189, 248, 0.45) 0%, rgba(56, 189, 248, 0) 62%),
+        radial-gradient(540px 480px at 85% 24%, rgba(14, 165, 233, 0.42) 0%, rgba(14, 165, 233, 0) 60%),
         radial-gradient(640px 520px at 50% 92%, rgba(125, 211, 252, 0.36) 0%, rgba(125, 211, 252, 0) 62%),
         linear-gradient(145deg, #06213d 0%, #0a355c 46%, #0c4a6e 100%);
       overflow-y: auto;
@@ -60,7 +60,7 @@
     .glass-auth-card {
       position: relative;
       z-index: 2;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 249, 255, 0.76) 100%);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.85) 0%, rgba(240, 249, 255, 0.76) 100%);
       backdrop-filter: blur(10px) saturate(135%);
       -webkit-backdrop-filter: blur(10px) saturate(135%);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -91,7 +91,7 @@
     }
 
     .glass-mobile-nav {
-      background: linear-gradient(0deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 249, 255, 0.74) 100%);
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.85) 0%, rgba(240, 249, 255, 0.74) 100%);
       backdrop-filter: blur(10px) saturate(135%);
       -webkit-backdrop-filter: blur(10px) saturate(135%);
       border-top: 1px solid rgba(255, 255, 255, 0.90);
@@ -148,7 +148,7 @@
       background-color: rgba(255, 255, 255, 0.70);
       backdrop-filter: blur(14px) saturate(170%);
       -webkit-backdrop-filter: blur(14px) saturate(170%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 14px -8px rgba(14, 165, 233, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 14px -8px rgba(14, 165, 233, 0.15);
     }
     #panel-content select,
     #panel-content input[type="text"],
@@ -344,7 +344,7 @@
       text-align: center;
     }
     .heat-zone-badge.med {
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.86), rgba(245, 158, 11, 0.86));
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.85), rgba(245, 158, 11, 0.85));
       box-shadow: 0 4px 14px rgba(249, 115, 22, 0.36);
     }
     @keyframes heatPulse {
@@ -533,10 +533,781 @@
     }
 
     #map { width: 100%; height: 100%; min-height: 210px; z-index: 1; }
+  
+    /* === Hi Taxi v2: Dark Charcoal inDrive-Inspired Layout === */
+    :root {
+      --ht-bg: #111113;
+      --ht-surface: #1b1b1e;
+      --ht-surface-2: #242428;
+      --ht-border: rgba(255, 255, 255, 0.08);
+      --ht-text: #f4f4f6;
+      --ht-muted: #9ca3af;
+      --ht-accent: #0ea5e9;
+      --ht-accent-glow: rgba(14, 165, 233, 0.35);
+      --ht-online: #22c55e;
+      --ht-offline: #ef4444;
+    }
+
+    body.indrive-dark {
+      background: var(--ht-bg) !important;
+      color: var(--ht-text) !important;
+    }
+    body.indrive-dark .glass-header,
+    body.indrive-dark .glass-mobile-nav {
+      background: rgba(17, 17, 19, 0.96) !important;
+      border-color: var(--ht-border) !important;
+      color: var(--ht-text) !important;
+    }
+    body.indrive-dark .glass-panel {
+      background: var(--ht-bg) !important;
+      border-color: var(--ht-border) !important;
+      color: var(--ht-text) !important;
+    }
+    body.indrive-dark .glass-panel .bg-white,
+    body.indrive-dark .glass-panel .bg-slate-50 {
+      background-color: var(--ht-surface) !important;
+      border-color: var(--ht-border) !important;
+      color: var(--ht-text) !important;
+    }
+    body.indrive-dark .glass-panel .text-slate-900,
+    body.indrive-dark .glass-panel .text-slate-800 {
+      color: #f4f4f6 !important;
+    }
+    body.indrive-dark .glass-panel .text-slate-700,
+    body.indrive-dark .glass-panel .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    body.indrive-dark .glass-panel .text-slate-500,
+    body.indrive-dark .glass-panel .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    body.indrive-dark .glass-panel input,
+    body.indrive-dark .glass-panel select,
+    body.indrive-dark .glass-panel textarea {
+      background: var(--ht-surface-2) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      color: #f8fafc !important;
+    }
+    body.indrive-dark .glass-header .text-slate-900,
+    body.indrive-dark .glass-header .text-slate-800,
+    body.indrive-dark .glass-header .text-slate-700 {
+      color: #f4f4f6 !important;
+    }
+    body.indrive-dark .glass-segmented {
+      background: var(--ht-surface-2) !important;
+      border: 1px solid var(--ht-border) !important;
+      color: #f4f4f6 !important;
+    }
+    body.indrive-dark .glass-pill {
+      background: rgba(27, 27, 30, 0.92) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #f4f4f6 !important;
+    }
+    body.indrive-dark #side-panel > div:last-child {
+      background: rgba(17, 17, 19, 0.96) !important;
+      border-color: var(--ht-border) !important;
+    }
+
+    /* Animated Driver Radar Screen (matches video 00:03–00:14) */
+    .ht-radar-wrap {
+      position: relative;
+      min-height: 360px;
+      flex: 1;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 50%, #14222c 0%, #0d1014 68%, #090a0d 100%);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px;
+    }
+    .ht-radar-rings {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 310px; height: 310px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .ht-radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .ht-radar-ring:nth-child(2) { inset: 46px; border-color: rgba(56, 189, 248, 0.28); }
+    .ht-radar-ring:nth-child(3) { inset: 96px; border-color: rgba(56, 189, 248, 0.36); }
+    .ht-radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, rgba(14, 165, 233, 0.0) 0deg, rgba(14, 165, 233, 0.0) 300deg, rgba(56, 189, 248, 0.38) 360deg);
+      animation: htRadarSpin 3.4s linear infinite;
+    }
+    .ht-radar-sweep.offline {
+      animation: none;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(239, 68, 68, 0.18) 360deg);
+    }
+    @keyframes htRadarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ht-radar-center {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 18px; height: 18px;
+      margin: -9px 0 0 -9px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.22), 0 0 22px rgba(56, 189, 248, 0.7);
+    }
+    .ht-radar-center.offline {
+      background: #ef4444;
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.20);
+    }
+    .ht-radar-blip {
+      position: absolute;
+      width: 9px; height: 9px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: htBlip 2.4s ease-in-out infinite;
+    }
+    @keyframes htBlip {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Driver Top Status Pill (Hors ligne / En ligne) */
+    .ht-status-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #222226;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .ht-status-pill button {
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: all 0.2s ease;
+    }
+    .ht-status-pill button.active-off {
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+    }
+    .ht-status-pill button.active-on {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+    }
+
+    /* Driver Circular Arc Gauge Cards (matches video 00:24) */
+    .ht-gauge-card {
+      background: #1c1c20;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .ht-gauge-svg { width: 64px; height: 42px; overflow: visible; }
+    .ht-gauge-val { font-size: 17px; font-weight: 900; color: #f8fafc; line-height: 1.05; margin-top: -12px; }
+    .ht-gauge-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; margin-top: 6px; }
+
+    /* Dark Earnings / Modal Sheets */
+    .ht-modal-card {
+      background: #18181b;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f4f4f6;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+
+    /* Drawer Dark Restyle (matches video 01:01 & 02:26) */
+    body.indrive-dark #account-drawer-panel {
+      background: #161619 !important;
+      color: #f4f4f6 !important;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    body.indrive-dark #account-drawer-panel button:hover {
+      background: rgba(255,255,255,0.06) !important;
+    }
+    body.indrive-dark #account-drawer-panel .text-slate-900,
+    body.indrive-dark #account-drawer-panel .text-slate-800 {
+      color: #f4f4f6 !important;
+    }
+    body.indrive-dark #account-drawer-panel .text-slate-600,
+    body.indrive-dark #account-drawer-panel .text-slate-500 {
+      color: #9ca3af !important;
+    }
+
+    /* Mobile Rider Full-Bleed Map + Rounded Bottom Sheet feel */
+    @media (max-width: 1023px) {
+      #side-panel {
+        border-top-left-radius: 26px;
+        border-top-right-radius: 26px;
+        margin-top: -16px;
+        position: relative;
+        z-index: 25;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+      }
+      body.indrive-driver-radar section.relative {
+        display: none !important;
+      }
+      body.indrive-driver-radar #side-panel {
+        margin-top: 0;
+        border-radius: 0;
+        height: 100%;
+      }
+    }
+
+    /* Rider Dark Bottom-Sheet Search Bar Pill */
+    .ht-search-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #242429;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f4f4f6;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Driver 2-Tab Bottom Bar */
+    #driver-bottom-nav {
+      background: #141417;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-shrink: 0;
+    }
+    #driver-bottom-nav button {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      transition: color 0.15s;
+    }
+    #driver-bottom-nav button.active {
+      color: #38bdf8;
+    }
+
+  
+    /* === Hi Taxi v2 Light Mode (Clair) — Full Parity with Dark Mode === */
+    body.indrive-light {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light .glass-header,
+    body.indrive-light .glass-mobile-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light .glass-panel {
+      background: #f8fafc !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light .ht-radar-wrap {
+      background: radial-gradient(circle at 50% 50%, #e0f2fe 0%, #f1f5f9 72%, #e2e8f0 100%) !important;
+      border-color: rgba(2, 132, 199, 0.22) !important;
+    }
+    body.indrive-light .ht-radar-wrap h2 {
+      color: #0f172a !important;
+    }
+    body.indrive-light .ht-radar-wrap p {
+      color: #475569 !important;
+    }
+    body.indrive-light .ht-radar-ring {
+      border-color: rgba(2, 132, 199, 0.25) !important;
+    }
+    body.indrive-light .ht-status-pill {
+      background: #e2e8f0 !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    body.indrive-light .ht-status-pill button {
+      color: #334155 !important;
+    }
+    body.indrive-light .ht-status-pill button.active-off,
+    body.indrive-light .ht-status-pill button.active-on {
+      color: #ffffff !important;
+    }
+    body.indrive-light .ht-gauge-card {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    body.indrive-light .ht-gauge-val {
+      color: #0f172a !important;
+    }
+    body.indrive-light .ht-gauge-lbl {
+      color: #64748b !important;
+    }
+    body.indrive-light .ht-modal-card {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      color: #0f172a !important;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18) !important;
+    }
+    body.indrive-light .ht-modal-card .text-white {
+      color: #0f172a !important;
+    }
+    body.indrive-light .ht-modal-card .text-slate-300,
+    body.indrive-light .ht-modal-card .text-slate-400 {
+      color: #475569 !important;
+    }
+    body.indrive-light .ht-modal-card .bg-white\/5,
+    body.indrive-light .ht-modal-card .bg-white\/10 {
+      background: #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    body.indrive-light #driver-bottom-nav {
+      background: #ffffff !important;
+      border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
+    }
+    body.indrive-light #driver-bottom-nav button {
+      color: #64748b !important;
+    }
+    body.indrive-light #driver-bottom-nav button.active {
+      color: #0284c7 !important;
+    }
+    body.indrive-light .ht-search-pill {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light #ht-open-earnings-btn,
+    body.indrive-light .ht-dark-card {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light #ht-open-earnings-btn .text-white,
+    body.indrive-light .ht-dark-card .text-white {
+      color: #0f172a !important;
+    }
+    body.indrive-light #account-drawer-panel {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    /* Radio & Switch styles for Paramètres screen (matches video 01:29–01:37) */
+    .ht-theme-radio {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      transition: all 0.15s;
+    }
+    .ht-theme-radio.active {
+      border-color: #0ea5e9;
+      background: rgba(14, 165, 233, 0.15);
+    }
+    .ht-radio-dot {
+      width: 18px; height: 18px; border-radius: 9999px;
+      border: 2px solid #64748b;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ht-theme-radio.active .ht-radio-dot {
+      border-color: #0ea5e9;
+    }
+    .ht-theme-radio.active .ht-radio-dot::after {
+      content: ''; width: 9px; height: 9px; border-radius: 9999px; background: #0ea5e9;
+    }
+    .ht-sec-card {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: left;
+    }
+    body.indrive-light .ht-sec-card {
+      background: #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      color: #0f172a !important;
+    }
+    .ht-toggle-switch {
+      width: 44px; height: 24px; border-radius: 9999px;
+      background: #475569; position: relative; transition: background 0.2s; flex-shrink: 0;
+    }
+    .ht-toggle-switch.on { background: #0ea5e9; }
+    .ht-toggle-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 9999px; background: #fff;
+      transition: transform 0.2s;
+    }
+    .ht-toggle-switch.on::after { transform: translateX(20px); }
+
+  
+    /* === EXACT VIDEO-PARITY CLEAN LAYOUT (Hi Taxi Sky-Blue Theme) === */
+    /* Minimal Header (matches video 00:03 & 02:01) */
+    header.glass-header {
+      height: 52px !important;
+      padding: 0 12px !important;
+      border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    body.indrive-light header.glass-header {
+      border-bottom: 1px solid rgba(15,23,42,0.06) !important;
+    }
+    #hdr-tagline, #hdr-country, #hdr-role-lock-badge {
+      display: none !important;
+    }
+
+    /* Full-Screen Driver Radar: Hide ALL old cluttered cards & footer buttons */
+    body.indrive-driver-radar #panel-content > *:not(.ht-radar-wrap) {
+      display: none !important;
+    }
+    body.indrive-driver-radar #panel-content {
+      padding: 8px !important;
+      height: 100% !important;
+      gap: 0 !important;
+    }
+    body.indrive-driver-radar .ht-radar-wrap {
+      min-height: calc(100dvh - 128px) !important;
+      border-radius: 22px !important;
+      justify-content: space-between !important;
+      padding: 28px 20px 20px !important;
+    }
+    body.indrive-driver-radar #side-panel > div:last-child {
+      display: none !important; /* Hide green/red footer buttons on clean Radar screen */
+    }
+
+    /* Clean Driver Performance Tab: Hide legacy cards stack so ONLY the video's dashboard shows */
+    body.indrive-driver-stats #panel-content > *:not(.ht-stats-wrap) {
+      display: none !important;
+    }
+    body.indrive-driver-stats section.relative {
+      display: none !important;
+    }
+    body.indrive-driver-stats #side-panel {
+      margin-top: 0 !important;
+      border-radius: 0 !important;
+      height: 100% !important;
+    }
+    body.indrive-driver-stats #side-panel > div:last-child {
+      display: none !important;
+    }
+
+    /* Clean Driver Active Ride: Show HUGE Map with Mini Car + compact bottom action card */
+    body.indrive-driver-active #panel-content > *:not(.ht-active-ride-card) {
+      display: none !important;
+    }
+    body.indrive-driver-active section.relative {
+      height: 58dvh !important;
+      min-height: 360px !important;
+    }
+    body.indrive-driver-active #side-panel > div:last-child {
+      display: none !important;
+    }
+
+    /* Clean Rider Screen (matches video 02:00–02:24): Big Map + Sleek Bottom Sheet */
+    @media (max-width: 1023px) {
+      body:not(.indrive-driver-radar):not(.indrive-driver-stats):not(.indrive-driver-active) section.relative {
+        height: 54dvh !important;
+        min-height: 330px !important;
+        max-height: 520px !important;
+      }
+      body:not(.indrive-driver-radar):not(.indrive-driver-stats):not(.indrive-driver-active) #map-pick-bar {
+        display: none !important; /* Clean map like video; GPS button stays accessible in search modal */
+      }
+      body:not(.indrive-driver-radar):not(.indrive-driver-stats):not(.indrive-driver-active) #map-stats-pill {
+        bottom: 24px !important;
+        left: 10px !important;
+        padding: 5px 10px !important;
+        font-size: 11px !important;
+        border-radius: 14px !important;
+      }
+      body:not(.indrive-driver-radar):not(.indrive-driver-stats):not(.indrive-driver-active) #side-panel {
+        border-top-left-radius: 26px !important;
+        border-top-right-radius: 26px !important;
+        margin-top: -18px !important;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35) !important;
+      }
+    }
+
+    /* Bottom sheet grab handle pill (exact video touch) */
+    #side-panel::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.4);
+      margin: 8px auto 2px;
+      flex-shrink: 0;
+    }
+    body.indrive-driver-radar #side-panel::before,
+    body.indrive-driver-stats #side-panel::before {
+      display: none;
+    }
+
+    /* Driver Bottom Nav always clean & crisp */
+    #driver-bottom-nav {
+      height: 60px !important;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Unified Hi Taxi Sky-Blue Accent (#0ea5e9 / #0284c7) */
+    .ht-radar-ring { border-color: rgba(14, 165, 233, 0.28) !important; }
+    .ht-radar-sweep {
+      background: conic-gradient(from 0deg, rgba(14,165,233,0) 0deg, rgba(14,165,233,0) 290deg, rgba(14,165,233,0.42) 360deg) !important;
+    }
+    .ht-radar-center {
+      background: #0ea5e9 !important;
+      box-shadow: 0 0 0 7px rgba(14, 165, 233, 0.25), 0 0 24px rgba(56, 189, 248, 0.85) !important;
+    }
+
+  
+    /* === Exact Video Horizontal Vehicle Strip Under Map === */
+    .ht-tier-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .ht-tier-strip::-webkit-scrollbar { display: none; }
+    .ht-tier-chip {
+      flex: 0 0 auto;
+      min-width: 78px;
+      padding: 8px 10px 7px;
+      border-radius: 16px;
+      background: #1c1c20;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #cbd5e1;
+      transition: all 0.16s ease;
+    }
+    .ht-tier-chip.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: #0ea5e9;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+    }
+    .ht-tier-chip .t-ico { font-size: 20px; line-height: 1.1; }
+    .ht-tier-chip .t-lbl { font-size: 11px; font-weight: 800; white-space: nowrap; }
+    body.indrive-light .ht-tier-chip {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      color: #334155 !important;
+    }
+    body.indrive-light .ht-tier-chip.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0c4a6e !important;
+    }
+
+  
+    /* === ALWAYS SHOW LIVE MAP IN DRIVER MODE (Radar & Performance) === */
+    @media (max-width: 1023px) {
+      body.indrive-driver-radar section.relative,
+      body.indrive-driver-stats section.relative {
+        display: block !important;
+        height: 44dvh !important;
+        min-height: 270px !important;
+      }
+      body.indrive-driver-radar #side-panel,
+      body.indrive-driver-stats #side-panel {
+        border-top-left-radius: 26px !important;
+        border-top-right-radius: 26px !important;
+        margin-top: -16px !important;
+        height: auto !important;
+      }
+      body.indrive-driver-radar .ht-radar-wrap {
+        min-height: 260px !important;
+        padding: 16px 14px !important;
+      }
+    }
+
+  
+    /* === GUARANTEED TEXT CONTRAST: LIGHT = BLACK TEXT, DARK = WHITE TEXT === */
+    /* Welcome Screen floating theme pill */
+    #ht-welcome-theme-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: 14px;
+      z-index: 980;
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9999px;
+      background: rgba(24, 24, 27, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      gap: 2px;
+    }
+    #ht-welcome-theme-pill button {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #cbd5e1;
+      transition: all 0.15s;
+    }
+    #ht-welcome-theme-pill button.active {
+      background: #0ea5e9;
+      color: #082f49;
+    }
+    body.indrive-light #ht-welcome-theme-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    body.indrive-light #ht-welcome-theme-pill button {
+      color: #334155;
+    }
+    body.indrive-light #ht-welcome-theme-pill button.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    /* Welcome / Auth overlay follows Light vs Dark cleanly */
+    body.indrive-light #auth-overlay {
+      background: linear-gradient(160deg, #e0f2fe 0%, #f8fafc 55%, #e2e8f0 100%) !important;
+    }
+    body.indrive-light #auth-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-dark #auth-card {
+      background: #18181b !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #f8fafc !important;
+    }
+    body.indrive-dark #auth-card h1,
+    body.indrive-dark #auth-card h2,
+    body.indrive-dark #auth-card h3,
+    body.indrive-dark #auth-card .text-slate-900,
+    body.indrive-dark #auth-card .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    body.indrive-dark #auth-card .text-slate-700,
+    body.indrive-dark #auth-card .text-slate-600,
+    body.indrive-dark #auth-card .text-slate-500 {
+      color: #cbd5e1 !important;
+    }
+    body.indrive-dark #auth-card input,
+    body.indrive-dark #auth-card select {
+      background: #27272a !important;
+      border-color: rgba(255,255,255,0.16) !important;
+      color: #f8fafc !important;
+    }
+
+    /* Light Mode: Force crisp BLACK/DARK text everywhere (never white-on-white!) */
+    body.indrive-light,
+    body.indrive-light #side-panel,
+    body.indrive-light #panel-content,
+    body.indrive-light .ht-modal-card,
+    body.indrive-light #account-drawer-panel,
+    body.indrive-light .ht-dark-card,
+    body.indrive-light #auth-card {
+      color: #0f172a !important;
+    }
+    body.indrive-light #panel-content .text-white,
+    body.indrive-light #account-drawer-panel .text-white,
+    body.indrive-light .ht-modal-card .text-white,
+    body.indrive-light #auth-card .text-white:not(.bg-sky-600):not(.bg-sky-500):not(.bg-rose-600):not(.bg-emerald-600):not(.bg-slate-900) {
+      color: #0f172a !important;
+    }
+    /* Keep white text ONLY on solid colored CTA buttons & badges in Light mode */
+    body.indrive-light button.bg-sky-600,
+    body.indrive-light button.bg-sky-500,
+    body.indrive-light a.bg-rose-600,
+    body.indrive-light button.bg-rose-600,
+    body.indrive-light button.bg-emerald-600,
+    body.indrive-light button.bg-slate-900,
+    body.indrive-light .bg-sky-600.text-white,
+    body.indrive-light .bg-rose-600.text-white,
+    body.indrive-light .bg-emerald-600.text-white,
+    body.indrive-light .bg-slate-900.text-white {
+      color: #ffffff !important;
+    }
+    body.indrive-light .ht-dark-card {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    body.indrive-light #panel-content .text-slate-300,
+    body.indrive-light #panel-content .text-slate-400,
+    body.indrive-light .ht-modal-card .text-slate-300,
+    body.indrive-light .ht-modal-card .text-slate-400,
+    body.indrive-light #account-drawer-panel .text-slate-300,
+    body.indrive-light #account-drawer-panel .text-slate-400 {
+      color: #334155 !important;
+    }
+    body.indrive-light #panel-content .bg-white\/5,
+    body.indrive-light #panel-content .bg-white\/10,
+    body.indrive-light #account-drawer-panel .bg-white\/5,
+    body.indrive-light #account-drawer-panel .bg-white\/10 {
+      background: #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      color: #0f172a !important;
+    }
+    body.indrive-light header .text-slate-900,
+    body.indrive-light header .text-slate-800,
+    body.indrive-light header .text-slate-700 {
+      color: #0f172a !important;
+    }
+    body.indrive-light #panel-content input,
+    body.indrive-light #panel-content select,
+    body.indrive-light .ht-modal-card input,
+    body.indrive-light .ht-modal-card select {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+      color: #0f172a !important;
+    }
+
+    /* Dark Mode: Force crisp LIGHT/WHITE text everywhere on dark surfaces */
+    body.indrive-dark .ht-modal-card,
+    body.indrive-dark #account-drawer-panel {
+      color: #f8fafc !important;
+    }
+    body.indrive-dark .ht-dark-card .text-white {
+      color: #f8fafc !important;
+    }
+    body.indrive-dark .ht-modal-card .text-slate-900,
+    body.indrive-dark .ht-modal-card .text-slate-800 {
+      color: #f8fafc !important;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json" />
 </head>
-<body class="flex flex-col overflow-hidden" style="height:100dvh;">
+<body class="indrive-dark" class="flex flex-col overflow-hidden" style="height:100dvh;">
 
   <!-- INSTANT ZERO-LAG SPLASH SCREEN -->
   <div id="hi-splash" aria-label="Loading Hi Taxi">
@@ -548,6 +1319,10 @@
 
   <!-- ONBOARDING & AUTH OVERLAY -->
   <div id="auth-overlay" class="fixed inset-0 liquid-auth-bg z-[950] flex items-center justify-center p-4 overflow-y-auto">
+    <div id="ht-welcome-theme-pill" role="group" aria-label="Theme">
+      <button type="button" data-wtheme="light">☀️ Clair</button>
+      <button type="button" data-wtheme="dark">🌙 Sombre</button>
+    </div>
     <div id="auth-card" class="glass-auth-card rounded-[28px] max-w-md w-full overflow-hidden animate-in">
       <!-- Dynamic Auth Content -->
     </div>
@@ -591,6 +1366,10 @@
       <button type="button" id="notif-toggle-btn" title="Enable Notifications" class="w-8 h-8 rounded-2xl glass-segmented flex items-center justify-center text-slate-700 hover:text-sky-600 transition">
         <i data-lucide="bell" class="w-4 h-4"></i>
       </button>
+      <div id="hdr-driver-pill" class="hidden ht-status-pill" aria-label="Driver availability">
+        <button type="button" id="hdr-pill-off">Hors ligne</button>
+        <button type="button" id="hdr-pill-on">En ligne</button>
+      </div>
       <span id="hdr-role-lock-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-sky-50 border border-sky-200 text-[10px] font-extrabold text-sky-700 uppercase">Rider</span>
       <div class="flex items-center glass-segmented p-0.5 rounded-2xl" id="lang-switcher">
         <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-sm">EN</button>
@@ -698,7 +1477,7 @@
       { id: 'carthage', name: 'Carthage', zone: 'Heritage', lat: 36.861080, lng: 10.331610 },
       { id: 'menzah', name: 'El Menzah', zone: 'Residential', lat: 36.838400, lng: 10.157300 },
       { id: 'ariana', name: 'Ariana', zone: 'North', lat: 36.860100, lng: 10.193400 },
-      { id: 'bardo', name: 'Le Bardo', zone: 'West', lat: 36.813980, lng: 10.140920 }
+      { id: 'bardo', name: 'Le Bardo', zone: 'West', lat: 36.813980, lng: 10.150920 }
     ];
 
     const TUNISIA_GOVERNORATES = [
@@ -815,7 +1594,7 @@
     "id": "zaghouan",
     "name": "Zaghouan",
     "lat": 36.4,
-    "lng": 10.14,
+    "lng": 10.15,
     "cities": [
       "Zaghouan",
       "Zriba",
@@ -1175,7 +1954,7 @@
       'Carthage': [36.861080, 10.331610],
       'El Menzah': [36.838400, 10.157300],
       'Ariana Ville': [36.860100, 10.193400],
-      'Le Bardo': [36.813980, 10.140920]
+      'Le Bardo': [36.813980, 10.150920]
     };
 
     const cityCoordCache = new Map();
@@ -1296,18 +2075,18 @@
         previewNote: 'Demo preview: account is saved locally in your browser.',
         signOut: 'Sign Out',
         signedInVia: 'Signed in via',
-        commTitle: 'App Commission (14%)',
+        commTitle: 'App Commission (15%)',
         commOwed: 'Owed to Hi Taxi',
-        commNet: 'Your net (86%)',
+        commNet: 'Your net (85%)',
         commLimitLbl: 'Limit: 100.00 TND',
         commWarn: 'Approaching 100 TND limit — pay soon to stay online.',
         payCommBtn: 'Pay Commission',
         blockedTitle: 'Account Blocked — Commission Due',
-        blockedSub: 'Your unpaid 14% app owner share reached 100.00 TND. Pay the balance below to unlock Driver mode.',
+        blockedSub: 'Your unpaid 15% app owner share reached 100.00 TND. Pay the balance below to unlock Driver mode.',
         unlockBtn: 'Pay & Unlock Account',
         logFareBtn: 'Log Cash Fare',
         fareAmountPh: 'Fare (TND)',
-        payModalTitle: 'Settle 14% App Commission',
+        payModalTitle: 'Settle 15% App Commission',
         payModalMethod: 'Select payment method',
         payConfirmBtn: 'Confirm Payment',
         commCleared: 'Commission paid! Your account is active.',
@@ -1423,18 +2202,18 @@
         previewNote: 'Aperçu démo : le compte est enregistré localement.',
         signOut: 'Déconnexion',
         signedInVia: 'Connecté via',
-        commTitle: 'Commission appli (14%)',
+        commTitle: 'Commission appli (15%)',
         commOwed: 'Dû à Hi Taxi',
-        commNet: 'Votre net (86%)',
+        commNet: 'Votre net (85%)',
         commLimitLbl: 'Limite : 100,00 TND',
         commWarn: 'Proche de la limite de 100 TND — payez bientôt.',
         payCommBtn: 'Payer la commission',
         blockedTitle: 'Compte bloqué — Commission due',
-        blockedSub: 'Votre part de 14% a atteint 100,00 TND. Réglez le solde pour débloquer le mode Chauffeur.',
+        blockedSub: 'Votre part de 15% a atteint 100,00 TND. Réglez le solde pour débloquer le mode Chauffeur.',
         unlockBtn: 'Payer et débloquer',
         logFareBtn: 'Ajouter course',
         fareAmountPh: 'Tarif (TND)',
-        payModalTitle: 'Régler la commission (14%)',
+        payModalTitle: 'Régler la commission (15%)',
         payModalMethod: 'Choisir le mode de paiement',
         payConfirmBtn: 'Confirmer le paiement',
         commCleared: 'Commission payée ! Compte réactivé.',
@@ -1550,18 +2329,18 @@
         previewNote: 'نسخة تجريبية: يتم حفظ الحساب محلياً في المتصفح.',
         signOut: 'تسجيل الخروج',
         signedInVia: 'مسجل عبر',
-        commTitle: 'عمولة التطبيق (14%)',
+        commTitle: 'عمولة التطبيق (15%)',
         commOwed: 'المستحق لـ Hi Taxi',
-        commNet: 'صافي ربحك (86%)',
+        commNet: 'صافي ربحك (85%)',
         commLimitLbl: 'الحد الأقصى: 100.00 د.ت',
         commWarn: 'اقتربت من حد 100 د.ت — ادفع قريباً لتبقى متصلاً.',
         payCommBtn: 'دفع العمولة',
         blockedTitle: 'الحساب محظور — عمولة مستحقة',
-        blockedSub: 'وصلت نسبة 14% المستحقة لصاحب التطبيق إلى 100.00 د.ت. ادفع المبلغ لإعادة فتح التطبيق.',
+        blockedSub: 'وصلت نسبة 15% المستحقة لصاحب التطبيق إلى 100.00 د.ت. ادفع المبلغ لإعادة فتح التطبيق.',
         unlockBtn: 'ادفع وألغِ الحظر',
         logFareBtn: 'تسجيل رحلة نقدية',
         fareAmountPh: 'المبلغ (د.ت)',
-        payModalTitle: 'تسوية عمولة التطبيق (14%)',
+        payModalTitle: 'تسوية عمولة التطبيق (15%)',
         payModalMethod: 'اختر طريقة الدفع',
         payConfirmBtn: 'تأكيد الدفع',
         commCleared: 'تم دفع العمولة! تم تفعيل حسابك.',
@@ -1692,7 +2471,7 @@
       driverCompleted: 0,
       driverCommissionOwed: 0,
       driverCommissionPaid: 0,
-      commissionRate: 0.14,
+      commissionRate: 0.15,
       commissionLimit: 100,
       driverDocsVerified: false,
       driverDocs: {
@@ -2015,14 +2794,32 @@
     }
 
     function applyTheme(dark) {
-      document.body.classList.toggle('dark-mode', !!dark);
+      const isDark = !!dark;
+      document.body.classList.toggle('indrive-dark', isDark);
+      document.body.classList.toggle('indrive-light', !isDark);
+      document.body.classList.toggle('dark-mode', isDark);
       const ic = document.getElementById('theme-icon');
-      if (ic) ic.textContent = dark ? '☀️' : '🌙';
-      try { localStorage.setItem('hi_taxi_dark', dark ? '1' : '0'); } catch (e) {}
+      if (ic) ic.textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('hi_taxi_dark', isDark ? '1' : '0'); } catch (e) {}
+      if (typeof syncWelcomeThemePill === 'function') syncWelcomeThemePill();
+    }
+
+    function applyThemeMode(mode) {
+      try { localStorage.setItem('hi_taxi_theme_mode', mode); } catch (e) {}
+      if (mode === 'system') {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark);
+      } else {
+        applyTheme(mode === 'dark');
+      }
+      document.querySelectorAll('.ht-theme-radio').forEach(el => {
+        el.classList.toggle('active', el.dataset.tmode === mode);
+      });
     }
 
     function toggleTheme() {
-      applyTheme(!document.body.classList.contains('dark-mode'));
+      const nextDark = !document.body.classList.contains('indrive-dark');
+      applyThemeMode(nextDark ? 'dark' : 'light');
     }
 
     function requestNotificationPermission() {
@@ -2056,7 +2853,7 @@
         weight: 1,
         opacity: 0.45,
         fillColor: '#3b82f6',
-        fillOpacity: 0.14
+        fillOpacity: 0.15
       }).addTo(map);
       myLocationMarker = L.marker([lat, lng], {
         icon: L.divIcon({
@@ -3170,7 +3967,7 @@
         }
         const t = state.activeTrip;
         if (t.phase === 'approaching') {
-          t.progress += 0.14;
+          t.progress += 0.15;
           if (t.progress >= 1) {
             t.progress = 1;
             t.phase = 'arrived';
@@ -3496,7 +4293,914 @@
       if (pickBar) pickBar.style.display = (state.role === 'rider' && state.rideStage === 'booking') ? 'flex' : 'none';
     }
 
+    
+    // =========================================================================
+    // HI TAXI v2: INDRIVE-INSPIRED DRIVER RADAR, GAUGES, EARNINGS & MODALS
+    // =========================================================================
+    state.driverSubTab = state.driverSubTab || 'radar'; // 'radar' | 'stats'
+    state.driverDailyGoal = state.driverDailyGoal || 150;
+    state.driverCancelCount = state.driverCancelCount || 0;
+    state.driverTripsCount = state.driverTripsCount || 0;
+    state.driverTotalKm = state.driverTotalKm || 0;
+
+    function buildGaugeSvg(pct, color) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      const r = 24;
+      const len = Math.PI * r; // semicircle length
+      const dash = (clamped / 100) * len;
+      return `<svg class="ht-gauge-svg" viewBox="0 0 64 40">
+        <path d="M8,36 A24,24 0 0,1 56,36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8,36 A24,24 0 0,1 56,36" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash} ${len}"/>
+      </svg>`;
+    }
+
+    function syncHeaderDriverPill() {
+      const pill = document.getElementById('hdr-driver-pill');
+      const offBtn = document.getElementById('hdr-pill-off');
+      const onBtn = document.getElementById('hdr-pill-on');
+      const isDriver = state.role === 'driver';
+      if (pill) pill.classList.toggle('hidden', !isDriver);
+      if (offBtn && onBtn) {
+        offBtn.className = !state.driverOnline ? 'active-off' : '';
+        onBtn.className = state.driverOnline ? 'active-on' : '';
+      }
+      const showRadarFull = isDriver && state.driverSubTab === 'radar' && !state.driverRide;
+      const showStatsFull = isDriver && state.driverSubTab === 'stats' && !state.driverRide;
+      const showActiveFull = isDriver && !!state.driverRide;
+      document.body.classList.toggle('indrive-driver-radar', showRadarFull);
+      document.body.classList.toggle('indrive-driver-stats', showStatsFull);
+      document.body.classList.toggle('indrive-driver-active', showActiveFull);
+      ensureDriverBottomNav(isDriver);
+    }
+
+    function ensureDriverBottomNav(isDriver) {
+      let nav = document.getElementById('driver-bottom-nav');
+      const mobileNav = document.querySelector('nav.md\\:hidden');
+      if (!isDriver) {
+        if (nav) nav.remove();
+        if (mobileNav) mobileNav.classList.remove('hidden');
+        return;
+      }
+      if (mobileNav) mobileNav.classList.add('hidden');
+      if (!nav) {
+        nav = document.createElement('nav');
+        nav.id = 'driver-bottom-nav';
+        nav.innerHTML = `
+          <button type="button" data-dtab="radar">
+            <span style="font-size:18px">📡</span>
+            <span>Commandes de course</span>
+          </button>
+          <button type="button" data-dtab="stats">
+            <span style="font-size:18px">📊</span>
+            <span>Performance</span>
+          </button>
+        `;
+        document.body.appendChild(nav);
+        nav.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            state.driverSubTab = b.dataset.dtab;
+            renderPanel();
+          });
+        });
+      }
+      nav.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.dataset.dtab === state.driverSubTab);
+      });
+    }
+
+    function openOfflineRetentionModal() {
+      const gross = state.driverGrossToday || 0;
+      const rem = Math.max(0, state.driverDailyGoal - gross);
+      const remEl = document.getElementById('ht-offline-rem');
+      if (remEl) remEl.textContent = `${rem.toFixed(2).replace('.', ',')} TND`;
+      document.getElementById('ht-offline-modal')?.classList.remove('hidden');
+    }
+
+    function openEarningsModal(period = 'day') {
+      const gross = state.driverGrossToday || 0;
+      const trips = state.driverTripsCount || 0;
+      const km = state.driverTotalKm || 0;
+      const mult = period === 'month' ? 1 : (period === 'week' ? 1 : 1);
+      const net = gross * 0.85 * mult;
+      const comm = gross * 0.15 * mult;
+      const perKm = km > 0 ? (net / km) : 0;
+      const pct = Math.min(100, Math.round((gross / (state.driverDailyGoal || 150)) * 100));
+
+      document.querySelectorAll('.ht-ep-btn').forEach(btn => {
+        const active = btn.dataset.ep === period;
+        btn.className = active
+          ? 'ht-ep-btn flex-1 py-2 rounded-full text-xs font-extrabold bg-white text-slate-900'
+          : 'ht-ep-btn flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300';
+      });
+      const labelMap = { day: "Aujourd'hui", week: 'Cette semaine', month: 'Ce mois' };
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('ht-earn-date', labelMap[period] || "Aujourd'hui");
+      setT('ht-earn-total', `TND ${net.toFixed(2)}`);
+      setT('ht-earn-goal-lbl', `TND ${(state.driverDailyGoal || 150).toFixed(2)}`);
+      const bar = document.getElementById('ht-earn-goal-bar');
+      if (bar) bar.style.width = `${pct}%`;
+      setT('ht-earn-trips', String(trips));
+      setT('ht-earn-km', `${km.toFixed(1)} km`);
+      setT('ht-earn-perkm', `TND ${perKm.toFixed(2)}`);
+      setT('ht-earn-gross', `TND ${gross.toFixed(2)}`);
+      setT('ht-earn-comm', `TND ${comm.toFixed(2)}`);
+      document.getElementById('ht-earnings-modal')?.classList.remove('hidden');
+    }
+
+    function openPlatinumModal() {
+      const trips = state.driverTripsCount || 0;
+      const pct = Math.min(100, Math.round((trips / 60) * 100));
+      const lbl = document.getElementById('ht-plat-progress-lbl');
+      const bar = document.getElementById('ht-plat-progress-bar');
+      if (lbl) lbl.textContent = `${trips} / 60 courses effectuées`;
+      if (bar) bar.style.width = `${pct}%`;
+      document.getElementById('ht-platinum-modal')?.classList.remove('hidden');
+    }
+
+    function wireV2GlobalControls() {
+      document.getElementById('hdr-pill-on')?.addEventListener('click', () => {
+        if (!state.driverOnline) {
+          state.driverOnline = true;
+          saveState();
+          showToast('Vous êtes En ligne !', 'success');
+          renderPanel();
+        }
+      });
+      document.getElementById('hdr-pill-off')?.addEventListener('click', () => {
+        if (state.driverOnline) openOfflineRetentionModal();
+      });
+      document.getElementById('ht-stay-online-btn')?.addEventListener('click', () => {
+        document.getElementById('ht-offline-modal')?.classList.add('hidden');
+      });
+      document.getElementById('ht-confirm-offline-btn')?.addEventListener('click', () => {
+        document.getElementById('ht-offline-modal')?.classList.add('hidden');
+        state.driverOnline = false;
+        saveState();
+        showToast('Vous êtes Hors ligne.', 'info');
+        renderPanel();
+      });
+      document.getElementById('ht-earnings-close')?.addEventListener('click', () => {
+        document.getElementById('ht-earnings-modal')?.classList.add('hidden');
+      });
+      document.querySelectorAll('.ht-ep-btn').forEach(btn => {
+        btn.addEventListener('click', () => openEarningsModal(btn.dataset.ep));
+      });
+      document.getElementById('ht-platinum-close')?.addEventListener('click', () => {
+        document.getElementById('ht-platinum-modal')?.classList.add('hidden');
+      });
+    }
+    document.addEventListener('DOMContentLoaded', wireV2GlobalControls);
+
+    // === Hi Taxi v2 Complete Video Controls (Sombre/Clair/Sécurité/Paramètres/Notifs/Historique) ===
+    function openSecurityModal() { document.getElementById('ht-security-modal')?.classList.remove('hidden'); }
+    function openSettingsModal() {
+      const savedMode = localStorage.getItem('hi_taxi_theme_mode') || (document.body.classList.contains('indrive-dark') ? 'dark' : 'light');
+      document.querySelectorAll('.ht-theme-radio').forEach(el => el.classList.toggle('active', el.dataset.tmode === savedMode));
+      document.getElementById('ht-settings-modal')?.classList.remove('hidden');
+    }
+    function openNotifsModal() { document.getElementById('ht-notifs-modal')?.classList.remove('hidden'); }
+    function openHistoryModal() {
+      const list = document.getElementById('ht-history-list');
+      if (list) {
+        const items = Array.isArray(state.history) ? state.history : [];
+        if (items.length === 0) {
+          list.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Aucune course terminée pour le moment.</div>';
+        } else {
+          list.innerHTML = items.slice(0, 20).map(it => `
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-extrabold text-white truncate">${it.dropoff || it.pickup || 'Course Hi Taxi'}</div>
+                <div class="text-[10px] text-slate-400">${it.time || it.date || ''}</div>
+              </div>
+              <div class="font-black text-sky-400 shrink-0">${Number(it.price || it.fare || 0).toFixed(2)} TND</div>
+            </div>
+          `).join('');
+        }
+      }
+      document.getElementById('ht-history-modal')?.classList.remove('hidden');
+    }
+
+    function wireCompleteVideoModals() {
+      // Restore saved theme mode on startup
+      const savedMode = localStorage.getItem('hi_taxi_theme_mode') || (localStorage.getItem('hi_taxi_dark') === '0' ? 'light' : 'dark');
+      applyThemeMode(savedMode);
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal)?.classList.add('hidden');
+        });
+      });
+
+      document.querySelectorAll('.ht-theme-radio').forEach(btn => {
+        btn.addEventListener('click', () => applyThemeMode(btn.dataset.tmode));
+      });
+
+      document.querySelectorAll('.ht-unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.distanceUnit = btn.dataset.unit;
+          document.querySelectorAll('.ht-unit-btn').forEach(b => {
+            const on = b.dataset.unit === state.distanceUnit;
+            b.className = on
+              ? 'ht-unit-btn py-2 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950'
+              : 'ht-unit-btn py-2 rounded-xl text-xs font-extrabold bg-white/10 text-slate-300';
+          });
+          showToast(state.distanceUnit === 'mi' ? 'Unit: Miles' : 'Unité : Kilomètres', 'info');
+        });
+      });
+
+      document.querySelectorAll('.ht-lang-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.setlang;
+          const topLangBtn = document.querySelector(`.lang-btn[data-lang="${lang}"]`);
+          if (topLangBtn) topLangBtn.click();
+          document.getElementById('ht-settings-modal')?.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('ht-audio-rec-btn')?.addEventListener('click', () => {
+        const sw = document.getElementById('ht-audio-rec-sw');
+        const on = sw?.classList.toggle('on');
+        showToast(on ? 'Enregistrement audio activé' : 'Enregistrement audio désactivé', 'info');
+      });
+
+      document.getElementById('ht-keepawake-btn')?.addEventListener('click', () => {
+        const sw = document.getElementById('ht-keepawake-sw');
+        const on = sw?.classList.toggle('on');
+        showToast(on ? 'Écran toujours actif' : 'Verrouillage normal', 'info');
+      });
+
+      // Hook existing header bell icon to Notifications modal
+      document.getElementById('notif-toggle-btn')?.addEventListener('click', openNotifsModal);
+
+      // Add compact quick buttons in driver stats card (Sécurité / Paramètres / Historique)
+      document.body.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-ht-open]');
+        if (!t) return;
+        const k = t.dataset.htOpen;
+        if (k === 'security') openSecurityModal();
+        else if (k === 'settings') openSettingsModal();
+        else if (k === 'notifs') openNotifsModal();
+        else if (k === 'history') openHistoryModal();
+        else if (k === 'earnings') openEarningsModal('day');
+        else if (k === 'platinum') openPlatinumModal();
+      });
+    }
+    document.addEventListener('DOMContentLoaded', wireCompleteVideoModals);
+
+    function syncWelcomeThemePill() {
+      const isDark = document.body.classList.contains('indrive-dark');
+      document.querySelectorAll('#ht-welcome-theme-pill button').forEach(btn => {
+        btn.classList.toggle('active', (btn.dataset.wtheme === 'dark') === isDark);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      syncWelcomeThemePill();
+      document.querySelectorAll('#ht-welcome-theme-pill button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyThemeMode(btn.dataset.wtheme);
+          syncWelcomeThemePill();
+        });
+      });
+    });
+
+
+    // === Suggested Places (matches video 02:01–02:23) ===
+    const HT_SUGGESTED_PLACES = [
+      { name: 'Monoprix Ennasr 2', sub: 'Avenue de Hédi Nouira, Tunis', lat: 36.8626, lng: 10.1618, icon: '🛒' },
+      { name: 'Tunis-Carthage International Airport', sub: 'TUN · Aéroport', lat: 36.8510, lng: 10.2272, icon: '✈️' },
+      { name: 'Tunisia Mall', sub: 'Les Berges du Lac 2, Tunis', lat: 36.8473, lng: 10.2788, icon: '🛍️' },
+      { name: 'Moncef bey louage station', sub: 'Station Louage, Tunis', lat: 36.7924, lng: 10.1843, icon: '🚐' },
+      { name: 'La Marsa Plage', sub: 'Corniche de La Marsa', lat: 36.8858, lng: 10.3324, icon: '🏖️' },
+      { name: 'Centre Ville (Habib Bourguiba)', sub: 'Tunis Centre', lat: 36.8000, lng: 10.1862, icon: '📍' },
+      { name: 'Les Berges du Lac 1', sub: 'Quartier du Lac, Tunis', lat: 36.8355, lng: 10.2335, icon: '🏙️' },
+      { name: 'Centre Urbain Nord', sub: 'Tunis', lat: 36.8431, lng: 10.1972, icon: '🏢' }
+    ];
+
+    function getSavedPlaces() {
+      try { return JSON.parse(localStorage.getItem('hi_taxi_saved_places_v1') || '{}'); } catch (e) { return {}; }
+    }
+    function setSavedPlace(key, place) {
+      const cur = getSavedPlaces();
+      cur[key] = place;
+      try { localStorage.setItem('hi_taxi_saved_places_v1', JSON.stringify(cur)); } catch (e) {}
+    }
+
+    function applySuggestedDropoff(place) {
+      if (!place) return;
+      state.dropoffCustom = { lat: place.lat, lng: place.lng, name: place.name, zone: place.sub || 'Tunis' };
+      const inp = document.getElementById('dropoff-manual-input');
+      if (inp) inp.value = place.name;
+      document.getElementById('ht-route-modal')?.classList.add('hidden');
+      syncBidDefaults();
+      updateMapRoute(true);
+      renderPanel();
+      showToast(`Destination: ${place.name}`, 'success');
+    }
+
+    function renderRouteModalList(tab = 'suggested') {
+      const list = document.getElementById('ht-rm-list');
+      if (!list) return;
+      document.querySelectorAll('.ht-rm-tab').forEach(b => {
+        const on = b.dataset.rmtab === tab;
+        b.className = on
+          ? 'ht-rm-tab flex-1 py-2 rounded-full text-xs font-extrabold bg-sky-500 text-slate-950'
+          : 'ht-rm-tab flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300';
+      });
+      const p = getLoc('pickup');
+      if (tab === 'saved') {
+        const sp = getSavedPlaces();
+        const home = sp.home;
+        const work = sp.work;
+        list.innerHTML = `
+          <button type="button" data-save-slot="home" class="w-full p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3 text-left hover:bg-white/10">
+            <span class="text-lg">🏠</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-extrabold text-white">${home ? home.name : 'Sauvegarder en tant que domicile'}</div>
+              <div class="text-[10px] text-slate-400 truncate">${home ? 'Appuyer pour choisir · Domicile' : 'Utilise votre position actuelle'}</div>
+            </div>
+          </button>
+          <button type="button" data-save-slot="work" class="w-full p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3 text-left hover:bg-white/10">
+            <span class="text-lg">💼</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-extrabold text-white">${work ? work.name : 'Sauvegarder en tant que travail'}</div>
+              <div class="text-[10px] text-slate-400 truncate">${work ? 'Appuyer pour choisir · Travail' : 'Utilise votre position actuelle'}</div>
+            </div>
+          </button>
+        `;
+        list.querySelectorAll('[data-save-slot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const slot = btn.dataset.saveSlot;
+            const cur = getSavedPlaces()[slot];
+            if (cur) {
+              applySuggestedDropoff(cur);
+            } else {
+              const loc = getLoc('pickup');
+              setSavedPlace(slot, { name: loc.name || (slot === 'home' ? 'Domicile' : 'Travail'), sub: slot === 'home' ? 'Domicile' : 'Travail', lat: loc.lat, lng: loc.lng });
+              showToast(slot === 'home' ? 'Domicile sauvegardé !' : 'Travail sauvegardé !', 'success');
+              renderRouteModalList('saved');
+            }
+          });
+        });
+      } else {
+        list.innerHTML = HT_SUGGESTED_PLACES.map((pl, idx) => {
+          const km = (typeof haversineKmSimple === 'function' && p) ? haversineKmSimple(p.lat, p.lng, pl.lat, pl.lng) : 0;
+          return `
+            <button type="button" data-sug-idx="${idx}" class="w-full p-2.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base shrink-0">${pl.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${pl.name}</div>
+                  <div class="text-[10px] text-slate-400 truncate">${pl.sub}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-sky-400 shrink-0">${km.toFixed(1).replace('.', ',')} km</span>
+            </button>`;
+        }).join('');
+        list.querySelectorAll('[data-sug-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applySuggestedDropoff(HT_SUGGESTED_PLACES[Number(btn.dataset.sugIdx)]);
+          });
+        });
+      }
+    }
+
+    function openRouteSearchModal() {
+      const p = getLoc('pickup');
+      const pm = document.getElementById('ht-rm-pickup');
+      if (pm) pm.value = state.pickupCustom ? state.pickupCustom.name : (p ? p.name : '');
+      const dm = document.getElementById('ht-rm-dropoff');
+      if (dm) dm.value = state.dropoffCustom ? state.dropoffCustom.name : '';
+      renderRouteModalList('suggested');
+      document.getElementById('ht-route-modal')?.classList.remove('hidden');
+      setTimeout(() => dm && dm.focus(), 120);
+    }
+
+    function wireRouteModal() {
+      document.querySelectorAll('.ht-rm-tab').forEach(b => {
+        b.addEventListener('click', () => renderRouteModalList(b.dataset.rmtab));
+      });
+      document.getElementById('ht-rm-gps-btn')?.addEventListener('click', () => {
+        document.getElementById('gps-pickup-btn')?.click();
+        setTimeout(() => {
+          const pm = document.getElementById('ht-rm-pickup');
+          if (pm && state.pickupCustom) pm.value = state.pickupCustom.name;
+        }, 900);
+      });
+      const dm = document.getElementById('ht-rm-dropoff');
+      const resBox = document.getElementById('ht-rm-live-results');
+      let t = null;
+      dm?.addEventListener('input', () => {
+        clearTimeout(t);
+        const q = dm.value.trim();
+        if (q.length < 2) { resBox?.classList.add('hidden'); return; }
+        t = setTimeout(async () => {
+          try {
+            const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q + ', Tunisia')}&limit=6`);
+            const data = await r.json();
+            const feats = (data && data.features) || [];
+            if (!feats.length || !resBox) { resBox?.classList.add('hidden'); return; }
+            resBox.innerHTML = feats.map((f, i) => {
+              const pr = f.properties || {};
+              const title = [pr.name, pr.street].filter(Boolean).join(', ') || q;
+              const sub = [pr.district, pr.city || pr.state].filter(Boolean).join(', ') || 'Tunisia';
+              return `<button type="button" data-photon-i="${i}" class="w-full px-3 py-2 text-left hover:bg-white/10 border-b border-white/5 last:border-0">
+                <div class="text-xs font-bold text-white truncate">${title}</div>
+                <div class="text-[10px] text-slate-400 truncate">${sub}</div>
+              </button>`;
+            }).join('');
+            resBox.classList.remove('hidden');
+            resBox.querySelectorAll('[data-photon-i]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const f = feats[Number(btn.dataset.photonI)];
+                const [lng, lat] = f.geometry.coordinates;
+                const pr = f.properties || {};
+                const title = [pr.name, pr.street].filter(Boolean).join(', ') || q;
+                const sub = [pr.district, pr.city || pr.state].filter(Boolean).join(', ') || 'Tunisia';
+                applySuggestedDropoff({ name: title, sub, lat, lng });
+              });
+            });
+          } catch (e) { resBox?.classList.add('hidden'); }
+        }, 280);
+      });
+      document.body.addEventListener('click', (e) => {
+        const sugBtn = e.target.closest('[data-inline-sug]');
+        if (sugBtn) {
+          applySuggestedDropoff(HT_SUGGESTED_PLACES[Number(sugBtn.dataset.inlineSug)]);
+        }
+        if (e.target.closest('#ht-open-search-pill')) {
+          openRouteSearchModal();
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', wireRouteModal);
+
+    
+    // === 10-Tier Hi Taxi Level System (Iron -> Bronze -> Silver -> Gold -> Émeraude -> Saphir -> Rubis -> Platine -> Diamond -> Légende) ===
+    const HT_LEVEL_TIERS = [
+      { name: 'Iron', emoji: '⚙️', min: 0, color: '#94a3b8', bg: 'rgba(148,163,184,0.18)', perk: 'Accès standard + 10 HiPoints / course' },
+      { name: 'Bronze', emoji: '🥉', min: 5, color: '#cd7f32', bg: 'rgba(205,127,50,0.20)', perk: 'Badge Bronze + 12 HiPoints / course' },
+      { name: 'Silver', emoji: '🥈', min: 15, color: '#cbd5e1', bg: 'rgba(203,213,225,0.22)', perk: 'Badge Silver + priorité légère' },
+      { name: 'Gold', emoji: '🥇', min: 30, color: '#fbbf24', bg: 'rgba(251,191,36,0.20)', perk: 'Badge Gold + +5% visibilité profil' },
+      { name: 'Émeraude', emoji: '💚', min: 50, color: '#34d399', bg: 'rgba(52,211,153,0.20)', perk: 'Badge Émeraude + assistance rapide' },
+      { name: 'Saphir', emoji: '🔷', min: 75, color: '#38bdf8', bg: 'rgba(56,189,248,0.20)', perk: 'Priorité sur les zones chaudes' },
+      { name: 'Rubis', emoji: '♦️', min: 110, color: '#fb7185', bg: 'rgba(251,113,133,0.20)', perk: 'Accès anticipé aux courses Aéroport' },
+      { name: 'Platine', emoji: '💎', min: 150, color: '#a78bfa', bg: 'rgba(167,139,250,0.22)', perk: '+20% demandes & profil top 15%' },
+      { name: 'Diamond', emoji: '💠', min: 200, color: '#22d3ee', bg: 'rgba(34,211,238,0.22)', perk: 'VIP dispatch + support prioritaire 24/7' },
+      { name: 'Légende', emoji: '👑', min: 300, color: '#fde047', bg: 'rgba(253,224,71,0.22)', perk: 'Statut Élite Hi Taxi + bonus fidélité max' }
+    ];
+
+    function getUserLevelInfo() {
+      const trips = (state.role === 'driver' ? (state.driverTripsCount || 0) : ((Array.isArray(state.history) ? state.history.length : 0)));
+      let idx = 0;
+      for (let i = 0; i < HT_LEVEL_TIERS.length; i++) {
+        if (trips >= HT_LEVEL_TIERS[i].min) idx = i;
+      }
+      const cur = HT_LEVEL_TIERS[idx];
+      const nxt = HT_LEVEL_TIERS[idx + 1] || null;
+      const pct = nxt ? Math.min(100, Math.round(((trips - cur.min) / (nxt.min - cur.min)) * 100)) : 100;
+      return { ...cur, trips, nextName: nxt ? nxt.name : 'MAX', nextMin: nxt ? nxt.min : cur.min, pct };
+    }
+
+    function openLevelsModal() {
+      const info = getUserLevelInfo();
+      const sumEl = document.getElementById('ht-levels-summary');
+      const listEl = document.getElementById('ht-levels-list');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${info.emoji}</span>
+              <div>
+                <div class="text-base font-black text-white">${info.name}</div>
+                <div class="text-[11px] text-sky-300 font-semibold">${info.trips} course(s) terminée(s)</div>
+              </div>
+            </div>
+            <span class="text-xs font-black text-white">${info.pct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full bg-sky-400 transition-all" style="width:${info.pct}%"></div>
+          </div>
+          <div class="text-[10px] text-slate-300 font-semibold">
+            ${info.nextName === 'MAX' ? 'Niveau maximum atteint !' : `Encore ${Math.max(0, info.nextMin - info.trips)} course(s) pour atteindre ${info.nextName}`}
+          </div>`;
+      }
+      if (listEl) {
+        listEl.innerHTML = HT_LEVEL_TIERS.map(t => {
+          const unlocked = info.trips >= t.min;
+          const isCurrent = t.name === info.name;
+          return `
+            <div class="p-2.5 rounded-2xl border flex items-center justify-between gap-2.5 ${isCurrent ? 'bg-sky-500/20 border-sky-400' : (unlocked ? 'bg-white/10 border-white/10' : 'bg-white/5 border-white/5 opacity-75')}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">${t.emoji}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-black" style="color:${t.color};">${t.name} ${isCurrent ? '· ACTUEL' : ''}</div>
+                  <div class="text-[10px] text-slate-300 truncate">${t.perk}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${unlocked ? 'bg-sky-500/25 text-sky-300' : 'bg-white/10 text-slate-400'}">${t.min}+</span>
+            </div>`;
+        }).join('');
+      }
+      document.getElementById('ht-levels-modal')?.classList.remove('hidden');
+    }
+
+    document.body.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-levels]')) openLevelsModal();
+    });
+
+    function openMonSoldeModal() {
+      const bal = Number(state.walletBalance || 0);
+      const el = document.getElementById('ht-solde-val');
+      if (el) el.textContent = `TND ${bal.toFixed(2)}`;
+      document.getElementById('ht-solde-modal')?.classList.remove('hidden');
+    }
+
+    let htDsKind = 'car';
+    const htDsCarKeys = ['selfie', 'cg_recto', 'cg_verso', 'laissez', 'pro'];
+    const htDsMotoKeys = ['selfie', 'moto_recto'];
+    const htDsFiles = {};
+
+    function getActiveDocKeys() {
+      return htDsKind === 'moto' ? htDsMotoKeys : htDsCarKeys;
+    }
+
+    function countDsReady() {
+      const keys = getActiveDocKeys();
+      let ready = 0;
+      keys.forEach(k => {
+        if (htDsFiles[k] || (state.driverDocs && state.driverDocs[k])) ready++;
+      });
+      return { ready, total: keys.length };
+    }
+
+    function updateDsCounter() {
+      const { ready, total } = countDsReady();
+      const el = document.getElementById('ht-ds-counter');
+      if (el) el.textContent = `${ready} / ${total}`;
+    }
+
+    function isDriverSetupComplete() {
+      const u = state.user || {};
+      const isMoto = state.driverKind === 'moto';
+      const docs = state.driverDocs || {};
+      if (isMoto) {
+        const exp = state.assuranceExpiry || '';
+        const today = new Date().toISOString().slice(0, 10);
+        const validDate = !!exp && exp >= today;
+        return htDsMotoKeys.every(k => !!docs[k] || !!htDsFiles[k]) && validDate;
+      } else {
+        const hasVehicle = !!(u.carModel && u.carModel.trim()) && !!(u.carTier) && !!(u.plate && u.plate.trim());
+        return hasVehicle && htDsCarKeys.every(k => !!docs[k] || !!htDsFiles[k]);
+      }
+    }
+
+    function openDriverSetupModal() {
+      const u = state.user || {};
+      htDsKind = state.driverKind === 'moto' ? 'moto' : 'car';
+      const cm = document.getElementById('ht-ds-car-model');
+      const ct = document.getElementById('ht-ds-car-tier');
+      const pl = document.getElementById('ht-ds-plate');
+      const ex = document.getElementById('ht-ds-moto-expiry');
+      if (cm) cm.value = u.carModel || '';
+      if (ct) ct.value = u.carTier || 'economy';
+      if (pl) pl.value = u.plate || '';
+      if (ex) ex.value = state.assuranceExpiry || '';
+      syncDriverSetupKindUI();
+      document.getElementById('ht-driver-setup-modal')?.classList.remove('hidden');
+    }
+
+    function syncDriverSetupKindUI() {
+      const isMoto = htDsKind === 'moto';
+      const carBtn = document.getElementById('ht-ds-kind-car');
+      const motoBtn = document.getElementById('ht-ds-kind-moto');
+      if (carBtn) carBtn.className = !isMoto
+        ? 'p-2.5 rounded-2xl border-2 border-sky-400 bg-sky-500/20 text-white text-xs font-black'
+        : 'p-2.5 rounded-2xl border-2 border-white/10 bg-white/5 text-slate-300 text-xs font-black';
+      if (motoBtn) motoBtn.className = isMoto
+        ? 'p-2.5 rounded-2xl border-2 border-sky-400 bg-sky-500/20 text-white text-xs font-black'
+        : 'p-2.5 rounded-2xl border-2 border-white/10 bg-white/5 text-slate-300 text-xs font-black';
+      document.getElementById('ht-ds-car-fields')?.classList.toggle('hidden', isMoto);
+      ['cg_recto', 'cg_verso', 'laissez', 'pro'].forEach(k => {
+        document.getElementById('ht-ds-row-' + k)?.classList.toggle('hidden', isMoto);
+      });
+      ['moto_recto', 'moto_exp'].forEach(k => {
+        document.getElementById('ht-ds-row-' + k)?.classList.toggle('hidden', !isMoto);
+      });
+      updateDsCounter();
+    }
+
+    function enterDriverModeNow() {
+      state.role = 'driver';
+      if (!state.driverSubTab) state.driverSubTab = 'radar';
+      saveState();
+      syncHeaderDriverPill();
+      renderPanel();
+      if (typeof map !== 'undefined' && map) {
+        setTimeout(() => { map.invalidateSize(); }, 180);
+      }
+      if (typeof updateMapRoute === 'function') updateMapRoute(false);
+      showToast('Mode conducteur vérifié — Map prête !', 'success');
+    }
+
+    function switchAppModeFromMenu() {
+      const nextRole = state.role === 'driver' ? 'rider' : 'driver';
+      if (nextRole === 'driver' && !isDriverSetupComplete()) {
+        openDriverSetupModal();
+        return;
+      }
+      if (nextRole === 'driver') {
+        enterDriverModeNow();
+      } else {
+        state.role = 'rider';
+        saveState();
+        syncHeaderDriverPill();
+        renderPanel();
+        if (typeof map !== 'undefined' && map) {
+          setTimeout(() => { map.invalidateSize(); }, 180);
+        }
+        if (typeof updateMapRoute === 'function') updateMapRoute(false);
+        showToast('Mode passager activé', 'success');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('ht-ds-kind-car')?.addEventListener('click', () => { htDsKind = 'car'; syncDriverSetupKindUI(); });
+      document.getElementById('ht-ds-kind-moto')?.addEventListener('click', () => { htDsKind = 'moto'; syncDriverSetupKindUI(); });
+
+      ['selfie', 'cg_recto', 'cg_verso', 'laissez', 'pro', 'moto_recto', 'moto_verso'].forEach(key => {
+        document.getElementById('ht-ds-file-' + key)?.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          htDsFiles[key] = f;
+          const st = document.getElementById('ht-ds-st-' + key);
+          if (st) { st.textContent = '✓ OK'; st.className = 'text-[10px] font-black text-emerald-400'; }
+          const prev = document.getElementById('ht-ds-prev-' + key);
+          try {
+            const url = URL.createObjectURL(f);
+            if (prev) { prev.src = url; prev.classList.remove('hidden'); }
+            if (key === 'selfie') {
+              if (typeof docPreviewUrls !== 'undefined') docPreviewUrls.selfie = url;
+              if (!state.user) state.user = {};
+              state.user.photo = url;
+            }
+          } catch (err) {}
+          if (!state.driverDocs) state.driverDocs = {};
+          state.driverDocs[key] = { name: f.name, isImage: true };
+          updateDsCounter();
+        });
+      });
+
+      document.getElementById('ht-ds-save-btn')?.addEventListener('click', () => {
+        if (!state.user) state.user = { name: 'Conducteur Hi Taxi', email: '', phone: '' };
+        state.driverKind = htDsKind;
+
+        if (htDsKind === 'car') {
+          const model = (document.getElementById('ht-ds-car-model')?.value || '').trim();
+          const tier = document.getElementById('ht-ds-car-tier')?.value || 'economy';
+          const plate = (document.getElementById('ht-ds-plate')?.value || '').trim();
+          if (model.length < 2) { showToast('Entrez le modèle / type de la voiture !', 'info'); return; }
+          if (plate.length < 4) { showToast('Entrez un matricule valide !', 'info'); return; }
+          const { ready, total } = countDsReady();
+          if (ready < total) {
+            showToast(`Documents incomplets (${ready}/${total}). Ajoutez tous les 5 documents !`, 'info');
+            return;
+          }
+          state.user.carModel = model;
+          state.user.carTier = tier;
+          state.user.plate = plate;
+          state.user.car = `${model} (${tier === 'comfort' ? 'Comfort' : 'Economy'})`;
+        } else {
+          const { ready, total } = countDsReady();
+          if (ready < total) {
+            showToast(`Documents Moto incomplets (${ready}/${total}). Ajoutez selfie + Assurance Moto Recto !`, 'info');
+            return;
+          }
+          const exp = (document.getElementById('ht-ds-moto-expiry')?.value || '').trim();
+          const today = new Date().toISOString().slice(0, 10);
+          if (!exp) { showToast("Entrez la date d'expiration de l'assurance moto !", 'info'); return; }
+          if (exp < today) { showToast("Assurance moto expirée ! Utilisez une assurance valide.", 'info'); return; }
+          state.assuranceExpiry = exp;
+          state.user.carModel = 'Moto';
+          state.user.carTier = 'moto';
+          state.user.plate = '';
+          state.user.car = 'Moto';
+        }
+
+        state.driverDocsVerified = true;
+        try {
+          const accs = JSON.parse(localStorage.getItem('hi_taxi_accounts_v1') || '[]');
+          const idx = accs.findIndex(a => a.email && a.email === state.user.email);
+          if (idx >= 0) {
+            accs[idx] = { ...accs[idx], ...state.user, driverKind: state.driverKind, assuranceExpiry: state.assuranceExpiry || '', driverDocsVerified: true };
+            localStorage.setItem('hi_taxi_accounts_v1', JSON.stringify(accs));
+          }
+        } catch (err) {}
+        document.getElementById('ht-driver-setup-modal')?.classList.add('hidden');
+        enterDriverModeNow();
+      });
+    });
+
+    // Override openAppMenuDrawer with Exact Video Left Slide-Out Drawer (ALL items!)
+    function openAppMenuDrawer() {
+      const overlay = document.getElementById('ht-drawer-overlay');
+      const body = document.getElementById('ht-drawer-body');
+      if (!overlay || !body) return;
+
+      const userName = (state.user && state.user.name) || 'Utilisateur Hi Taxi';
+      const userPhone = (state.user && state.user.phone) || '';
+      const avgR = getAvgRating(state.role === 'driver' ? 'driver' : 'client');
+      const lvl = getUserLevelInfo();
+      const riderBal = Number(state.walletBalance || 0);
+      const photo = (typeof docPreviewUrls !== 'undefined' && docPreviewUrls.selfie) || (state.user && state.user.photo) || '';
+      const isDriver = state.role === 'driver';
+      const isDark = document.body.classList.contains('indrive-dark');
+      const rowCls = isDark
+        ? 'w-full px-3 py-2.5 rounded-2xl flex items-center gap-3 text-left text-sm font-bold text-slate-100 hover:bg-white/10 transition'
+        : 'w-full px-3 py-2.5 rounded-2xl flex items-center gap-3 text-left text-sm font-bold text-slate-800 hover:bg-slate-100 transition';
+      const subCls = isDark ? 'text-slate-400' : 'text-slate-500';
+      const divCls = isDark ? 'border-white/10' : 'border-slate-200';
+
+      body.innerHTML = `
+        <!-- Profile Header (click to open Profile / Vehicle edit) -->
+        <button type="button" id="ht-drw-profile" class="w-full p-2.5 pb-3.5 mb-2 flex items-center gap-3 border-b ${divCls} text-left rounded-2xl hover:bg-sky-500/10 transition">
+          ${photo
+            ? `<img src="${photo}" alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-sky-400 shrink-0" />`
+            : `<div class="w-12 h-12 rounded-full bg-sky-500/20 border-2 border-sky-400 flex items-center justify-center text-sky-400 font-black text-lg shrink-0">${(userName || 'H').charAt(0).toUpperCase()}</div>`}
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-base truncate">${userName}</div>
+            <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5 flex-wrap mt-0.5">
+              <span>★ ${avgR || '—'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black" style="background:${lvl.bg};color:${lvl.color};">${lvl.emoji} ${lvl.name}</span>
+            </div>
+            ${userPhone ? `<div class="text-[10px] ${subCls} font-semibold truncate mt-0.5">${userPhone}</div>` : ''}
+          </div>
+          <span class="${subCls} text-lg font-bold">›</span>
+        </button>
+
+        <!-- Complete Menu Items from Video -->
+        <button type="button" data-drw-act="city" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🏙️</span>
+          <span class="flex-1">Ville</span>
+          <span class="text-[11px] font-bold text-sky-400">Tunis (تونس)</span>
+        </button>
+
+        <button type="button" data-drw-act="history" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🧾</span>
+          <span class="flex-1">Historique des commandes</span>
+        </button>
+
+        <button type="button" data-drw-act="livreur" class="${rowCls}">
+          <span class="text-lg w-6 text-center">📦</span>
+          <span class="flex-1">Livreur</span>
+        </button>
+
+        <button type="button" data-drw-act="addresses" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🔖</span>
+          <span class="flex-1">Mes adresses</span>
+        </button>
+
+        <button type="button" data-drw-act="wallet" class="${rowCls}">
+          <span class="text-lg w-6 text-center">💳</span>
+          <span class="flex-1">${isDriver ? 'Portefeuille & Revenus' : 'Mon solde'}</span>
+          ${!isDriver ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[11px] font-black">TND ${riderBal.toFixed(2)}</span>` : ''}
+        </button>
+
+        <button type="button" data-drw-act="notifs" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🔔</span>
+          <span class="flex-1">Notifications</span>
+          <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+        </button>
+
+        <button type="button" data-drw-act="security" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🛡️</span>
+          <span class="flex-1">Sécurité</span>
+        </button>
+
+        <button type="button" data-drw-act="settings" class="${rowCls}">
+          <span class="text-lg w-6 text-center">⚙️</span>
+          <span class="flex-1">Paramètres</span>
+        </button>
+
+        <button type="button" data-drw-act="support" class="${rowCls}">
+          <span class="text-lg w-6 text-center">🎧</span>
+          <span class="flex-1">Assistance</span>
+          <span class="text-[10px] font-bold text-sky-400">22 580 543</span>
+        </button>
+
+        ${isDriver ? `
+        <button type="button" data-drw-act="docs" class="${rowCls}">
+          <span class="text-lg w-6 text-center">📝</span>
+          <span class="flex-1">Inscription en ligne</span>
+        </button>` : ''}
+
+        <!-- Spacer + Theme Switch + Clean Logout (No Mode Switcher, No FB/IG) -->
+        <div class="mt-auto pt-3 border-t ${divCls} space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-drw-theme="light" class="py-2 rounded-xl text-xs font-extrabold ${!isDark ? 'bg-sky-500 text-slate-950' : 'bg-white/10 text-slate-300'}">☀️ Clair</button>
+            <button type="button" data-drw-theme="dark" class="py-2 rounded-xl text-xs font-extrabold ${isDark ? 'bg-sky-500 text-slate-950' : 'bg-slate-200 text-slate-700'}">🌙 Sombre</button>
+          </div>
+          <button type="button" id="ht-drw-switch-mode" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-black shadow-md transition">
+            ${isDriver ? 'Mode passager' : 'Mode conducteur'}
+          </button>
+          <button type="button" id="ht-drw-logout" class="w-full py-2.5 rounded-2xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-black transition">
+            Déconnexion
+          </button>
+          <div class="text-center text-[10px] ${subCls} font-semibold">Hi Taxi v2.0.0 · Tunisie</div>
+        </div>
+      `;
+
+      const closeDrawer = () => overlay.classList.add('hidden');
+      overlay.onclick = (ev) => { if (ev.target === overlay) closeDrawer(); };
+
+      document.getElementById('ht-drw-profile')?.addEventListener('click', () => {
+        closeDrawer();
+        if (typeof openProfileEditModal === 'function') openProfileEditModal();
+        else openSettingsModal();
+      });
+      document.getElementById('ht-drw-switch-mode')?.addEventListener('click', () => {
+        closeDrawer();
+        switchAppModeFromMenu();
+      });
+      document.getElementById('ht-drw-logout')?.addEventListener('click', () => {
+        closeDrawer();
+        document.getElementById('footer-logout-btn')?.click();
+      });
+      body.querySelectorAll('[data-drw-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyThemeMode(btn.dataset.drwTheme);
+          openAppMenuDrawer(); // refresh active colors
+        });
+      });
+      body.querySelectorAll('[data-drw-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.drwAct;
+          closeDrawer();
+          if (act === 'city') {
+            if (typeof map !== 'undefined' && map) map.setView([36.8065, 10.1815], 12);
+            showToast('Ville actuelle : Tunis (تونس)', 'info');
+          } else if (act === 'history') {
+            openHistoryModal();
+          } else if (act === 'livreur') {
+            if (typeof selectStripTier === 'function') selectStripTier('livreur');
+            if (typeof openRouteSearchModal === 'function') openRouteSearchModal();
+          } else if (act === 'addresses') {
+            if (typeof openRouteSearchModal === 'function') {
+              openRouteSearchModal();
+              renderRouteModalList('saved');
+            }
+          } else if (act === 'wallet') {
+            if (isDriver) openEarningsModal('day');
+            else openMonSoldeModal();
+          } else if (act === 'notifs') {
+            openNotifsModal();
+          } else if (act === 'security') {
+            openSecurityModal();
+          } else if (act === 'settings') {
+            openSettingsModal();
+          } else if (act === 'support') {
+            window.location.href = 'tel:22580543';
+          } else if (act === 'docs') {
+            showToast('Documents & inscription chauffeur ouverts.', 'info');
+            if (typeof state !== 'undefined') { state.driverSubTab = 'stats'; renderPanel(); }
+          }
+        });
+      });
+
+      overlay.classList.remove('hidden');
+    }
+
+
+    // === Exact Video Vehicle Strip (Eco / Comfort / One Click / Moto / Livreur) ===
+    const HT_VIDEO_STRIP_TIERS = [
+      { id: 'economy', label: 'Eco', emoji: '🚕' },
+      { id: 'comfort', label: 'Comfort', emoji: '🚘' },
+      { id: 'one_click', label: 'One Click', emoji: '⚡' },
+      { id: 'moto', label: 'Moto', emoji: '🛵' },
+      { id: 'livreur', label: 'Livreur', emoji: '📦' }
+    ];
+
+    function selectStripTier(stripId) {
+      state.selectedStripTier = stripId;
+      // Map safely to existing pricing tiers so all calculations stay rock-solid
+      if (stripId === 'comfort') state.tierId = 'comfort';
+      else if (stripId === 'moto' || stripId === 'livreur') state.tierId = 'moto';
+      else state.tierId = 'economy';
+      syncBidDefaults();
+      renderPanel();
+      const chosen = HT_VIDEO_STRIP_TIERS.find(t => t.id === stripId);
+      if (chosen) showToast(`${chosen.emoji} ${chosen.label} sélectionné`, 'info');
+    }
+
+    document.body.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-strip-tier]');
+      if (btn) selectStripTier(btn.dataset.stripTier);
+    });
+
+
+
+
     function renderPanel() {
+      syncHeaderDriverPill();
       updateNavStyles();
       const container = document.getElementById('panel-content');
       if (state.role === 'driver') {
@@ -3558,6 +5262,50 @@
         </div>
 
         <!-- Pickup & Dropoff Card (2 stacked manual inputs with live Google Maps pin & autocomplete) -->
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <button type="button" id="ht-rider-solde-chip" class="px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-400 text-[11px] font-black flex items-center gap-1.5">
+            💳 <span>Mon solde: TND ${Number(state.walletBalance || 0).toFixed(2)}</span>
+          </button>
+          <button type="button" data-open-levels="1" class="px-2.5 py-1 rounded-full text-[10px] font-black flex items-center gap-1 hover:opacity-90 transition" style="background:${getUserLevelInfo().bg};color:${getUserLevelInfo().color};">
+            ${getUserLevelInfo().emoji} ${getUserLevelInfo().name} · ★ ${getAvgRating('client') || '—'} ›
+          </button>
+        </div>
+
+        <!-- Exact Video Horizontal Vehicle Strip (Eco / Comfort / One Click / Moto / Livreur) -->
+        <div class="ht-tier-strip" role="tablist" aria-label="Choisir véhicule">
+          ${HT_VIDEO_STRIP_TIERS.map(t => {
+            const curStrip = state.selectedStripTier || state.tierId || 'economy';
+            const isAct = curStrip === t.id;
+            return `<button type="button" data-strip-tier="${t.id}" class="ht-tier-chip ${isAct ? 'active' : ''}" role="tab" aria-selected="${isAct}">
+              <span class="t-ico">${t.emoji}</span>
+              <span class="t-lbl">${t.label}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        <!-- inDrive-style "Où et pour combien ?" Search Bar + Suggested Places (Hi Taxi Sky-Blue Theme) -->
+        <button type="button" id="ht-open-search-pill" class="ht-search-pill w-full text-left hover:border-sky-400 transition">
+          <span class="text-sky-400 text-base">🔍</span>
+          <span class="flex-1 truncate">${state.dropoffCustom ? state.dropoffCustom.name : 'Où et pour combien ?'}</span>
+          <span class="text-[10px] font-black text-sky-400">Rechercher ›</span>
+        </button>
+        <div class="grid grid-cols-1 gap-1.5">
+          ${HT_SUGGESTED_PLACES.slice(0, 4).map((pl, idx) => {
+            const p0 = getLoc('pickup');
+            const km0 = (typeof haversineKmSimple === 'function' && p0) ? haversineKmSimple(p0.lat, p0.lng, pl.lat, pl.lng) : 0;
+            return `<button type="button" data-inline-sug="${idx}" class="ht-dark-card w-full px-3 py-2 rounded-2xl bg-[#1c1c20] border border-white/10 flex items-center justify-between gap-2 text-left hover:border-sky-400/60 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-sm shrink-0">${pl.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${pl.name}</div>
+                  <div class="text-[10px] text-slate-400 truncate">${pl.sub}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-sky-400 shrink-0">${km0.toFixed(1).replace('.', ',')} km</span>
+            </button>`;
+          }).join('')}
+        </div>
+
         <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200/80 relative">
           <div class="flex items-start gap-2.5">
             <div class="flex flex-col items-center pt-5 gap-1 shrink-0">
@@ -4603,7 +6351,7 @@
             <h2 class="text-lg font-black text-rose-800">${tr('blockedTitle')}</h2>
             <p class="text-xs text-rose-700 leading-relaxed">${tr('blockedSub')}</p>
             <div class="bg-white rounded-2xl p-3 border border-rose-200">
-              <div class="text-[11px] font-bold uppercase text-slate-400">${tr('commOwed')} (14%)</div>
+              <div class="text-[11px] font-bold uppercase text-slate-400">${tr('commOwed')} (15%)</div>
               <div class="text-3xl font-black text-rose-600 mt-0.5">${formatTnd(owed)}</div>
               <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden mt-2">
                 <div class="h-full bg-rose-600" style="width:100%"></div>
@@ -4634,8 +6382,95 @@
         </div>
 
         
+        ${state.driverSubTab === 'radar' && !state.driverRide ? `
+        <div class="ht-radar-wrap animate-in">
+          <div class="ht-radar-rings">
+            <div class="ht-radar-ring"></div>
+            <div class="ht-radar-ring"></div>
+            <div class="ht-radar-ring"></div>
+            <div class="ht-radar-sweep ${state.driverOnline ? '' : 'offline'}"></div>
+            <div class="ht-radar-center ${state.driverOnline ? '' : 'offline'}"></div>
+            ${state.driverOnline ? `
+              <div class="ht-radar-blip" style="top:28%;left:68%;"></div>
+              <div class="ht-radar-blip" style="top:64%;left:30%;animation-delay:.8s;"></div>
+              <div class="ht-radar-blip" style="top:22%;left:36%;animation-delay:1.5s;"></div>
+            ` : ''}
+          </div>
+          <div class="relative z-10 text-center mt-2">
+            <span class="px-3 py-1 rounded-full text-[11px] font-black ${state.driverOnline ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-rose-500/20 text-rose-300 border border-rose-400/30'}">
+              ${state.driverOnline ? '● EN LIGNE' : '● HORS LIGNE'}
+            </span>
+          </div>
+          <div class="relative z-10 text-center px-3">
+            <h2 class="text-xl font-black text-white leading-snug">
+              ${state.driverOnline ? 'Recherche de commandes à proximité...' : 'Hors ligne'}
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              ${state.driverOnline ? 'Recherche de demandes de passagers...' : 'Activez En ligne en haut pour recevoir des courses.'}
+            </p>
+          </div>
+          <div class="relative z-10 w-full space-y-2">
+            ${state.driverOnline
+              ? `<button type="button" id="sim-incoming-ride-btn" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs shadow-lg transition">⚡ Test Incoming Ride Flow</button>`
+              : `<button type="button" id="ht-go-online-cta" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg transition">Passer En ligne</button>`}
+          </div>
+        </div>
+        ` : ''}
+
+        ${state.driverSubTab === 'stats' ? `
+        <div class="ht-stats-wrap space-y-3 animate-in">
+          <div class="ht-dark-card p-3.5 rounded-2xl bg-[#1c1c20] border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xl font-black text-white">${(state.driverTripsCount || 0) >= 60 ? 'Platine 💎' : 'De base ◆'}</div>
+                <div class="text-[11px] text-slate-400">Votre niveau cette semaine</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-black">${Math.max(0, 60 - (state.driverTripsCount || 0))} restantes</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="ht-gauge-card">
+                ${buildGaugeSvg(Math.min(100, ((state.driverTripsCount || 0) / 60) * 100), '#0ea5e9')}
+                <div class="ht-gauge-val">${state.driverTripsCount || 0}<span class="text-[10px] text-slate-400">/60</span></div>
+                <div class="ht-gauge-lbl">Commandes</div>
+              </div>
+              <div class="ht-gauge-card">
+                ${buildGaugeSvg(getAvgRating('driver') ? (Number(getAvgRating('driver')) / 5) * 100 : 0, '#22c55e')}
+                <div class="ht-gauge-val">${getAvgRating('driver') || '—'}</div>
+                <div class="ht-gauge-lbl">Évaluation</div>
+              </div>
+              <div class="ht-gauge-card">
+                ${buildGaugeSvg((state.driverCancelCount || 0) > 0 ? Math.min(100, Math.round((state.driverCancelCount / Math.max(1, (state.driverTripsCount || 0) + state.driverCancelCount)) * 100)) : 0, '#f59e0b')}
+                <div class="ht-gauge-val">${(state.driverCancelCount || 0) > 0 ? Math.round((state.driverCancelCount / Math.max(1, (state.driverTripsCount || 0) + state.driverCancelCount)) * 100) : 0}%</div>
+                <div class="ht-gauge-lbl">Annulation</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-open-levels="1" class="py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold transition">🏆 10 Niveaux</button>
+              <button type="button" id="ht-open-platinum-btn" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-extrabold transition">Avantages</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-ht-open="history" class="ht-dark-card p-2.5 rounded-2xl bg-[#1c1c20] border border-white/10 text-center text-[10px] font-bold text-white"><div class="text-base mb-0.5">🧾</div>Historique</button>
+            <button type="button" data-ht-open="security" class="ht-dark-card p-2.5 rounded-2xl bg-[#1c1c20] border border-white/10 text-center text-[10px] font-bold text-white"><div class="text-base mb-0.5">🛡️</div>Sécurité</button>
+            <button type="button" data-ht-open="notifs" class="ht-dark-card p-2.5 rounded-2xl bg-[#1c1c20] border border-white/10 text-center text-[10px] font-bold text-white"><div class="text-base mb-0.5">🔔</div>Notifs</button>
+            <button type="button" data-ht-open="settings" class="ht-dark-card p-2.5 rounded-2xl bg-[#1c1c20] border border-white/10 text-center text-[10px] font-bold text-white"><div class="text-base mb-0.5">⚙️</div>Réglages</button>
+          </div>
+
+          <button type="button" id="ht-open-earnings-btn" class="w-full p-3.5 rounded-2xl bg-[#1c1c20] border border-white/10 flex items-center justify-between text-left hover:bg-[#242429] transition">
+            <div>
+              <div class="text-[11px] font-bold text-slate-400">Revenu d'aujourd'hui</div>
+              <div class="text-xl font-black text-white">TND ${((state.driverGrossToday || 0) * 0.85).toFixed(2)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-semibold text-sky-400">Objectif: TND ${(state.driverDailyGoal || 150).toFixed(0)} ›</div>
+            </div>
+          </button>
+        </div>
+        ` : ''}
+
         <!-- Smart Ride Dispatch & Driver Acceptance Flow -->
-        <div class="p-3.5 rounded-2xl bg-white border border-sky-200 shadow-sm space-y-2.5">
+        <div class="ht-active-ride-card p-3.5 rounded-2xl bg-white border border-sky-200 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
               <i data-lucide="navigation" class="w-3.5 h-3.5 text-sky-600"></i> Incoming Ride (Nearest &amp; Top Rated)
@@ -4696,7 +6531,7 @@
           `}
         </div>
 
-        <!-- 14% App Owner Commission Tracker -->
+        <!-- 15% App Owner Commission Tracker -->
         <div class="p-3.5 rounded-2xl bg-white border ${pct >= 70 ? 'border-amber-300' : 'border-slate-200'} shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -4874,6 +6709,14 @@
 
       
       document.getElementById('sim-incoming-ride-btn')?.addEventListener('click', triggerDriverIncomingPreview);
+      document.getElementById('ht-go-online-cta')?.addEventListener('click', () => {
+        state.driverOnline = true;
+        saveState();
+        renderPanel();
+      });
+      document.getElementById('ht-open-earnings-btn')?.addEventListener('click', () => openEarningsModal('day'));
+      document.getElementById('ht-open-platinum-btn')?.addEventListener('click', openPlatinumModal);
+      
       document.getElementById('drv-accept-btn')?.addEventListener('click', () => {
         if (!state.driverRide) return;
         state.driverRide.status = 'to_pickup';
@@ -4930,9 +6773,11 @@
         clearDriverNavLayer();
         const fare = state.driverRide.fare || 0;
         state.driverGrossToday = (state.driverGrossToday || 0) + fare;
+        state.driverTripsCount = (state.driverTripsCount || 0) + 1;
+        state.driverTotalKm = (state.driverTotalKm || 0) + (state.driverRide.distanceKm || 4.2);
         state.hiPoints = (state.hiPoints || 0) + 10;
         state.boardingPin = String(Math.floor(1000 + Math.random() * 9000));
-        state.driverCommissionOwed = (state.driverCommissionOwed || 0) + fare * 0.14;
+        state.driverCommissionOwed = (state.driverCommissionOwed || 0) + fare * 0.15;
         state.driverRide = null;
         saveState();
         showToast(`Trip completed! ${fare.toFixed(1)} TND logged.`, 'success');
@@ -5512,6 +7357,502 @@
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     });
   </script>
+
+  <!-- Driver Offline Retention Modal (matches video 00:18) -->
+  <div id="ht-offline-modal" class="hidden fixed inset-0 z-[1200] bg-black/75 flex items-end sm:items-center justify-center p-4">
+    <div class="ht-modal-card text-center space-y-4">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-3xl">💰</div>
+      <div>
+        <div id="ht-offline-rem" class="text-2xl font-black text-white">0,00 TND</div>
+        <p class="text-xs text-slate-300 mt-1">pour atteindre votre objectif quotidien</p>
+        <p class="text-sm font-bold text-slate-100 mt-3">Voulez-vous vous mettre hors ligne ?</p>
+      </div>
+      <div class="space-y-2">
+        <button type="button" id="ht-stay-online-btn" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm transition">Rester en ligne</button>
+        <button type="button" id="ht-confirm-offline-btn" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition">Se mettre hors ligne</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Driver Earnings Breakdown Modal (Jour / Semaine / Mois — matches video 00:42–00:58) -->
+  <div id="ht-earnings-modal" class="hidden fixed inset-0 z-[1200] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Revenus</h3>
+        <button type="button" id="ht-earnings-close" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" data-ep="day" class="ht-ep-btn flex-1 py-2 rounded-full text-xs font-extrabold bg-white text-slate-900">Jour</button>
+        <button type="button" data-ep="week" class="ht-ep-btn flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300">Semaine</button>
+        <button type="button" data-ep="month" class="ht-ep-btn flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300">Mois</button>
+      </div>
+      <div class="text-center py-2">
+        <div id="ht-earn-date" class="text-xs font-semibold text-slate-400">Aujourd'hui</div>
+        <div id="ht-earn-total" class="text-3xl font-black text-white mt-1">TND 0.00</div>
+        <div class="text-[11px] font-semibold text-slate-400">Revenu net (85%)</div>
+      </div>
+      <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+        <div class="flex justify-between text-xs font-bold">
+          <span class="text-slate-300">Objectif quotidien</span>
+          <span id="ht-earn-goal-lbl" class="text-sky-400">TND 150.00</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="ht-earn-goal-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded-xl bg-white/5">
+          <div id="ht-earn-trips" class="text-base font-black text-white">0</div>
+          <div class="text-[10px] font-semibold text-slate-400">Commandes</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/5">
+          <div id="ht-earn-km" class="text-base font-black text-white">0.0 km</div>
+          <div class="text-[10px] font-semibold text-slate-400">Kilométrage</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/5">
+          <div id="ht-earn-perkm" class="text-base font-black text-sky-400">TND 0.00</div>
+          <div class="text-[10px] font-semibold text-slate-400">Par km</div>
+        </div>
+      </div>
+      <div class="space-y-1.5 text-xs border-t border-white/10 pt-3">
+        <div class="flex justify-between"><span class="text-slate-400">Brut courses</span><span id="ht-earn-gross" class="font-bold text-white">TND 0.00</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Commission Hi Taxi (15%)</span><span id="ht-earn-comm" class="font-bold text-rose-400">TND 0.00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platinum Benefits Modal (matches video 00:30–00:33) -->
+  <div id="ht-platinum-modal" class="hidden fixed inset-0 z-[1200] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Statut Platine 💎</h3>
+        <button type="button" id="ht-platinum-close" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 space-y-2">
+        <div class="text-sm font-black text-white">Objectif: 60 courses / semaine</div>
+        <div id="ht-plat-progress-lbl" class="text-xs text-sky-200 font-semibold">0 / 60 courses effectuées</div>
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div id="ht-plat-progress-bar" class="h-full bg-sky-400" style="width:0%"></div></div>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-white/5 flex items-start gap-2.5"><span class="text-lg">⚡</span><div><div class="font-bold text-white">Recevoir des demandes en premier</div><div class="text-slate-400">Priorité sur les courses proches (+20% d'opportunités).</div></div></div>
+        <div class="p-3 rounded-xl bg-white/5 flex items-start gap-2.5"><span class="text-lg">🎧</span><div><div class="font-bold text-white">Assistance haute priorité</div><div class="text-slate-400">Support direct au +216 22 580 543.</div></div></div>
+        <div class="p-3 rounded-xl bg-white/5 flex items-start gap-2.5"><span class="text-lg">⭐</span><div><div class="font-bold text-white">Profil mis en évidence</div><div class="text-slate-400">Badge Platine visible pour les passagers.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Sécurité Modal (matches video 01:24–01:26) -->
+  <div id="ht-security-modal" class="hidden fixed inset-0 z-[1210] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Sécurité 🛡️</h3>
+        <button type="button" data-close-modal="ht-security-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="tel:22580543" class="p-3 rounded-2xl bg-white/10 flex flex-col items-center gap-1 text-xs font-bold text-white">
+          <span class="text-xl">🎧</span> Assistance
+        </a>
+        <a href="tel:190" class="p-3 rounded-2xl bg-white/10 flex flex-col items-center gap-1 text-xs font-bold text-white">
+          <span class="text-xl">🚑</span> SAMU 190
+        </a>
+      </div>
+      <a href="tel:197" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg">
+        🚨 Appeler 197 (Police)
+      </a>
+      <button type="button" id="ht-audio-rec-btn" class="w-full p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3 text-left">
+        <div>
+          <div class="text-xs font-extrabold text-white">Enregistrement audio automatique</div>
+          <div class="text-[10px] text-slate-400">Enregistrer les courses pour plus de tranquillité d'esprit</div>
+        </div>
+        <div id="ht-audio-rec-sw" class="ht-toggle-switch"></div>
+      </button>
+      <div class="text-xs font-black text-white pt-1">Comment nous vous protégeons</div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="ht-sec-card"><div class="text-lg mb-1">🛡️</div>Assistance proactive</div>
+        <div class="ht-sec-card"><div class="text-lg mb-1">🪪</div>Vérification des passagers</div>
+        <div class="ht-sec-card"><div class="text-lg mb-1">🔒</div>Protéger votre vie privée</div>
+        <div class="ht-sec-card"><div class="text-lg mb-1">📍</div>Rester en sécurité à chaque course</div>
+        <div class="ht-sec-card col-span-2"><div class="text-lg mb-1">⚠️</div>Accidents : marche à suivre — appelez le 197 ou le 190 puis +216 22 580 543</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paramètres Modal (matches video 01:29–01:41 — Apparence Sombre/Clair/Système + Unités + Langue) -->
+  <div id="ht-settings-modal" class="hidden fixed inset-0 z-[1210] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Paramètres de l'appli ⚙️</h3>
+        <button type="button" data-close-modal="ht-settings-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Apparence</div>
+        <button type="button" data-tmode="light" class="ht-theme-radio"><span>☀️ Clair</span><span class="ht-radio-dot"></span></button>
+        <button type="button" data-tmode="dark" class="ht-theme-radio"><span>🌙 Sombre</span><span class="ht-radio-dot"></span></button>
+        <button type="button" data-tmode="system" class="ht-theme-radio"><span>📱 Défaut du système</span><span class="ht-radio-dot"></span></button>
+      </div>
+      <div class="space-y-1.5 pt-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Unités de distance</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-unit="km" class="ht-unit-btn py-2 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950">Kilomètres</button>
+          <button type="button" data-unit="mi" class="ht-unit-btn py-2 rounded-xl text-xs font-extrabold bg-white/10 text-slate-300">Miles</button>
+        </div>
+      </div>
+      <div class="space-y-1.5 pt-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Langue</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-setlang="fr" class="ht-lang-pick py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white">Français</button>
+          <button type="button" data-setlang="en" class="ht-lang-pick py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white">English</button>
+          <button type="button" data-setlang="ar" class="ht-lang-pick py-2 rounded-xl text-xs font-extrabold bg-white/10 text-white">العربية</button>
+        </div>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button type="button" id="ht-keepawake-btn" class="w-full p-2.5 rounded-xl bg-white/5 flex items-center justify-between text-xs font-bold text-white">
+          <span>Ne pas verrouiller l'écran</span>
+          <div id="ht-keepawake-sw" class="ht-toggle-switch on"></div>
+        </button>
+        <div class="p-2.5 rounded-xl bg-white/5 flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-300">Navigateur</span>
+          <span class="font-bold text-sky-400">Google Maps</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/5 flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-300">Version de l'application</span>
+          <span class="font-mono text-slate-400">Hi Taxi 2.0.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal (matches video 01:14) -->
+  <div id="ht-notifs-modal" class="hidden fixed inset-0 z-[1210] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Notifications</h3>
+        <button type="button" data-close-modal="ht-notifs-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="py-6 space-y-2">
+        <div class="text-5xl">🛸</div>
+        <div class="text-base font-black text-white">Vous êtes tous à jour</div>
+        <p class="text-xs text-slate-400">Aucune nouvelle notification — revenez prochainement</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historique des commandes Modal (matches video 02:30) -->
+  <div id="ht-history-modal" class="hidden fixed inset-0 z-[1210] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Historique des commandes</h3>
+        <button type="button" data-close-modal="ht-history-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-extrabold">Tout</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 text-slate-300 text-xs font-bold">Courses en ville</button>
+      </div>
+      <div id="ht-history-list" class="space-y-2 max-h-[55dvh] overflow-y-auto">
+        <div class="py-8 text-center text-xs text-slate-400">Aucune course terminée pour le moment.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Full-Screen Route Search Modal: "Indiquer votre itinéraire" (matches video 02:11–02:21) -->
+  <div id="ht-route-modal" class="hidden fixed inset-0 z-[1220] bg-black/80 flex items-end sm:items-center justify-center sm:p-4">
+    <div class="ht-modal-card rounded-b-none sm:rounded-[26px] max-h-[92dvh] flex flex-col space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Indiquer votre itinéraire</h3>
+        <button type="button" data-close-modal="ht-route-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/5 border border-white/10">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+          <input id="ht-rm-pickup" type="text" placeholder="De (point de départ)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none" autocomplete="off" />
+          <button type="button" id="ht-rm-gps-btn" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-black shrink-0">GPS</button>
+        </div>
+        <div class="relative">
+          <div class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/10 border border-sky-500/60">
+            <span class="text-sky-400 text-sm shrink-0">🔍</span>
+            <input id="ht-rm-dropoff" type="text" placeholder="À (destination en Tunisie...)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none" autocomplete="off" />
+          </div>
+          <div id="ht-rm-live-results" class="hidden mt-1.5 rounded-2xl bg-[#1f1f24] border border-white/10 overflow-hidden max-h-44 overflow-y-auto"></div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" data-rmtab="suggested" class="ht-rm-tab flex-1 py-2 rounded-full text-xs font-extrabold bg-sky-500 text-slate-950">Suggéré</button>
+        <button type="button" data-rmtab="saved" class="ht-rm-tab flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300">Enregistré</button>
+      </div>
+      <div id="ht-rm-list" class="space-y-1.5 overflow-y-auto max-h-[42dvh] pr-0.5"></div>
+    </div>
+  </div>
+
+
+  <!-- Exact Video Left Slide-Out Navigation Drawer (Sombre & Clair, Hi Taxi Sky-Blue Theme) -->
+  <div id="ht-drawer-overlay" class="hidden fixed inset-0 z-[1205] bg-black/60">
+    <aside id="account-drawer-panel" class="w-[82vw] max-w-[320px] h-full bg-[#161619] text-white flex flex-col shadow-2xl overflow-y-auto">
+      <div id="ht-drawer-body" class="flex-1 flex flex-col p-4 gap-1"></div>
+    </aside>
+  </div>
+
+
+  <!-- Rider "Mon solde" Wallet Modal -->
+  <div id="ht-solde-modal" class="hidden fixed inset-0 z-[1215] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Mon solde 💳</h3>
+        <button type="button" data-close-modal="ht-solde-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-500/25 to-sky-700/20 border border-sky-400/40 text-center space-y-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Solde Hi Taxi</div>
+        <div id="ht-solde-val" class="text-3xl font-black text-white">TND 0.00</div>
+        <div class="text-[11px] text-slate-300">Utilisable sur vos courses en Tunisie</div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase text-slate-400">Recharger via</div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+          <a href="https://play.google.com/store/apps/details?id=tn.poste.d17" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">📮 D17 ↗</a>
+          <a href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">💸 Flouci ↗</a>
+          <a href="https://konnect.network/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">🔗 Konnect ↗</a>
+          <a href="https://www.clictopay.com/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">💳 ClicToPay ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 10-Tier Hi Taxi Levels & Perks Modal -->
+  <div id="ht-levels-modal" class="hidden fixed inset-0 z-[1220] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3.5 max-h-[88dvh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Niveaux Hi Taxi 🏆</h3>
+        <button type="button" data-close-modal="ht-levels-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div id="ht-levels-summary" class="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/35 space-y-2"></div>
+      <div id="ht-levels-list" class="space-y-1.5 overflow-y-auto max-h-[55dvh] pr-0.5"></div>
+    </div>
+  </div>
+
+
+  <!-- Driver Setup Modal — STRICT FULL-DETAIL DOCUMENT VERIFICATION -->
+  <div id="ht-driver-setup-modal" class="hidden fixed inset-0 z-[1230] bg-black/85 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-white">Vérification Conducteur 🛡️</h3>
+          <p class="text-[11px] text-slate-400">Tous les documents sont obligatoires pour activer le mode conducteur.</p>
+        </div>
+        <button type="button" data-close-modal="ht-driver-setup-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="ht-ds-kind-car" class="p-2.5 rounded-2xl border-2 border-sky-400 bg-sky-500/20 text-white text-xs font-black">🚗 Voiture (5 docs)</button>
+        <button type="button" id="ht-ds-kind-moto" class="p-2.5 rounded-2xl border-2 border-white/10 bg-white/5 text-slate-300 text-xs font-black">🛵 Moto (2 docs + date)</button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-[11px] font-black text-sky-300">
+        <span>Progression documents</span>
+        <span id="ht-ds-counter">0 / 5</span>
+      </div>
+
+      <div id="ht-ds-car-fields" class="space-y-2">
+        <div>
+          <label class="text-[10px] font-bold uppercase text-slate-400">Car Model / Type *</label>
+          <input id="ht-ds-car-model" type="text" placeholder="Ex: Renault Symbol, Hyundai i20, Clio..." class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Tier *</label>
+            <select id="ht-ds-car-tier" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#242429] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400">
+              <option value="economy">Economy</option>
+              <option value="comfort">Comfort</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Matricule / Plate *</label>
+            <input id="ht-ds-plate" type="text" placeholder="Ex: 215 TUN 4821" class="w-full mt-1 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 pt-1">
+        <div class="text-[10px] font-bold uppercase text-sky-400">Documents obligatoires *</div>
+
+        <!-- Common: Driver Selfie -->
+        <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🤳 Photo Selfie chauffeur</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-selfie" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-selfie" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-selfie" type="file" accept="image/*" capture="user" class="hidden" />
+        </label>
+
+        <!-- Car-only 4 docs -->
+        <label id="ht-ds-row-cg_recto" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🪪 Carte grise — Recto</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-cg_recto" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-cg_recto" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-cg_recto" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-cg_verso" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🪪 Carte grise — Verso</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-cg_verso" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-cg_verso" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-cg_verso" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-laissez" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">📄 Laissez-passer</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-laissez" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-laissez" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-laissez" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-pro" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🪪 Carte professionnelle chauffeur</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-pro" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-pro" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-pro" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <!-- Moto-only docs + expiry date -->
+        <label id="ht-ds-row-moto_recto" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🏍️ Assurance Moto — Recto</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-moto_recto" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-moto_recto" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-moto_recto" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-moto_verso" style="display:none !important" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span class="truncate">🏍️ Assurance Moto — Verso</span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <img id="ht-ds-prev-moto_verso" class="hidden w-7 h-7 rounded-lg object-cover border border-sky-400" alt="" />
+            <span id="ht-ds-st-moto_verso" class="text-[10px] text-amber-400">Requis</span>
+          </span>
+          <input id="ht-ds-file-moto_verso" type="file" accept="image/*" class="hidden" />
+        </label>
+        <div id="ht-ds-row-moto_exp" class="hidden p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <label class="text-[10px] font-bold uppercase text-slate-400">Date d'expiration Assurance Moto *</label>
+          <input id="ht-ds-moto-expiry" type="date" class="w-full px-3 py-2 rounded-xl bg-[#242429] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+        </div>
+      </div>
+
+      <button type="button" id="ht-ds-save-btn" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
+        Vérifier &amp; Entrer Mode Conducteur
+      </button>
+    </div>
+  </div>
+
+  <!-- Rider "Mon solde" Wallet Modal -->
+  <div id="ht-solde-modal" class="hidden fixed inset-0 z-[1215] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Mon solde 💳</h3>
+        <button type="button" data-close-modal="ht-solde-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-500/25 to-sky-700/20 border border-sky-400/40 text-center space-y-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Solde Hi Taxi</div>
+        <div id="ht-solde-val" class="text-3xl font-black text-white">TND 0.00</div>
+        <div class="text-[11px] text-slate-300">Utilisable sur vos courses en Tunisie</div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase text-slate-400">Recharger via</div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+          <a href="https://play.google.com/store/apps/details?id=tn.poste.d17" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">📮 D17 ↗</a>
+          <a href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">💸 Flouci ↗</a>
+          <a href="https://konnect.network/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">🔗 Konnect ↗</a>
+          <a href="https://www.clictopay.com/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/10 hover:bg-sky-500/20 text-white text-center border border-white/10">💳 ClicToPay ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 10-Tier Hi Taxi Levels & Perks Modal -->
+  <div id="ht-levels-modal" class="hidden fixed inset-0 z-[1220] bg-black/80 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3.5 max-h-[88dvh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">Niveaux Hi Taxi 🏆</h3>
+        <button type="button" data-close-modal="ht-levels-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <div id="ht-levels-summary" class="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/35 space-y-2"></div>
+      <div id="ht-levels-list" class="space-y-1.5 overflow-y-auto max-h-[55dvh] pr-0.5"></div>
+    </div>
+  </div>
+
+
+  <!-- Driver Setup Modal (REQUIRED before entering Mode Conducteur if missing Car Model / Tier / Photos) -->
+  <div id="ht-driver-setup-modal" class="hidden fixed inset-0 z-[1230] bg-black/85 flex items-center justify-center p-3">
+    <div class="ht-modal-card space-y-3.5 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-white">Configuration Conducteur 🚗</h3>
+          <p class="text-[11px] text-slate-400">Complétez votre véhicule et photos pour activer le mode conducteur.</p>
+        </div>
+        <button type="button" data-close-modal="ht-driver-setup-modal" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="ht-ds-kind-car" class="p-2.5 rounded-2xl border-2 border-sky-400 bg-sky-500/20 text-white text-xs font-black">🚗 Voiture</button>
+        <button type="button" id="ht-ds-kind-moto" class="p-2.5 rounded-2xl border-2 border-white/10 bg-white/5 text-slate-300 text-xs font-black">🛵 Moto</button>
+      </div>
+
+      <div id="ht-ds-car-fields" class="space-y-2.5">
+        <div>
+          <label class="text-[10px] font-bold uppercase text-slate-400">Car Model / Type *</label>
+          <input id="ht-ds-car-model" type="text" placeholder="Ex: Renault Symbol, Hyundai i20, Clio..." class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Tier *</label>
+            <select id="ht-ds-car-tier" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-[#242429] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400">
+              <option value="economy">Economy</option>
+              <option value="comfort">Comfort</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Matricule / Plate *</label>
+            <input id="ht-ds-plate" type="text" placeholder="Ex: 215 TUN 4821" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="text-[10px] font-bold uppercase text-sky-400">Photos &amp; Documents *</div>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span>🤳 Photo Selfie chauffeur</span>
+          <span id="ht-ds-st-selfie" class="text-[10px] text-amber-400">Ajouter</span>
+          <input id="ht-ds-file-selfie" type="file" accept="image/*" capture="user" class="hidden" />
+        </label>
+        <label id="ht-ds-row-cg" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span>🪪 Carte grise (Recto / Verso)</span>
+          <span id="ht-ds-st-cg" class="text-[10px] text-amber-400">Ajouter</span>
+          <input id="ht-ds-file-cg" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-pro" class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span>📄 Laissez-passer / Carte pro</span>
+          <span id="ht-ds-st-pro" class="text-[10px] text-amber-400">Ajouter</span>
+          <input id="ht-ds-file-pro" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label id="ht-ds-row-moto" class="hidden flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-white cursor-pointer">
+          <span>🏍️ Assurance Moto (valide)</span>
+          <span id="ht-ds-st-moto" class="text-[10px] text-amber-400">Ajouter</span>
+          <input id="ht-ds-file-moto" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <button type="button" id="ht-ds-save-btn" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
+        Valider &amp; Entrer Mode Conducteur
+      </button>
+    </div>
+  </div>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
