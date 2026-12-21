@@ -473,7 +473,11 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="glass-header px-3 sm:px-5 h-14 flex items-center justify-between shrink-0 z-30">
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2">
+      <button type="button" id="top-menu-btn" title="Menu" class="w-9 h-9 rounded-2xl glass-segmented flex items-center justify-center text-slate-800 hover:text-sky-600 transition shrink-0">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+
       <img src="data:image/png;base64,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" alt="Hi Taxi" class="w-9 h-9 rounded-xl object-cover hi-logo-mark shadow-sm border border-slate-200" />
       <div class="leading-tight">
         <div class="flex items-center gap-1.5">
@@ -2024,6 +2028,7 @@
           };
           // Drop glowing blue My Location dot + accuracy ring & zoom map immediately
           showMyLocationOnMap(lat, lng, pos.coords.accuracy, firstGpsFix);
+          if (firstGpsFix) fetchLiveWeatherForPickup();
           updateMapRoute(false);
           if (firstGpsFix) {
             reverseGeocodeLabel(lat, lng).then(addr => { if (state.pickupCustom && state.pickupCustom.id === 'gps-live') { state.pickupCustom.name = addr; const mi = document.getElementById('pickup-manual-input'); if (mi) mi.value = addr; } });
@@ -2289,6 +2294,225 @@
         renderAuthOverlay();
         applyLanguage(state.lang);
         showToast(`Signed in as ${email}!`, 'success');
+      });
+    }
+
+
+    // Live Automatic Weather via Open-Meteo (zero API key, synced to pickup coords on Google Maps)
+    let weatherFetchTimer = null;
+    async function fetchLiveWeatherForPickup() {
+      const p = getLoc('pickup');
+      if (!p) return;
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lng}&current=weather_code,precipitation,rain,temperature_2m`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const cur = data && data.current;
+        if (!cur) return;
+        const temp = Math.round(cur.temperature_2m);
+        const code = Number(cur.weather_code || 0);
+        const isRaining = (Number(cur.rain || 0) > 0) || (Number(cur.precipitation || 0) > 0) || code >= 51;
+        state.surgeRain = isRaining;
+        const icon = isRaining ? '🌧' : (code >= 1 && code <= 3 ? '⛅' : '☀️');
+        state.weatherLabel = `${icon} ${temp}°C ${isRaining ? 'Rain (Auto)' : 'Clear'}`;
+        const badge = document.getElementById('live-weather-badge');
+        if (badge) {
+          badge.textContent = state.weatherLabel;
+          badge.className = `px-2.5 py-1 rounded-full text-[10px] font-bold border ${isRaining ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200'}`;
+        }
+        const pill = document.getElementById('pill-rate-live');
+        if (pill) pill.textContent = `${getDynamicPerKmRate().toFixed(3)} DT/km${isLateNightHour() ? ' · 🌙 ×1.5' : ''}`;
+      } catch (e) {
+        state.weatherLabel = '🌤 Live weather unavailable';
+      }
+    }
+
+    function getSavedPlaces() {
+      try { return JSON.parse(localStorage.getItem('hi_taxi_places_v1') || '[]') || []; } catch (e) { return []; }
+    }
+    function savePlaceItem(label, loc) {
+      const list = getSavedPlaces().filter(x => x.label !== label);
+      list.unshift({ label, name: loc.name, lat: loc.lat, lng: loc.lng });
+      try { localStorage.setItem('hi_taxi_places_v1', JSON.stringify(list.slice(0, 8))); } catch (e) {}
+    }
+
+    // Bolt-style full connected Account Menu Drawer (matches uploaded screenshots)
+    function openAppMenuDrawer() {
+      const userName = (state.user && state.user.name) || 'Guest User';
+      const userEmail = (state.user && state.user.email) || 'Not signed in';
+      const photo = (typeof docPreviewUrls !== 'undefined' && docPreviewUrls.selfie) || (state.user && state.user.photo) || '';
+
+      openModal(`
+        <div class="max-h-[84dvh] overflow-y-auto custom-scrollbar">
+          <!-- Header -->
+          <div class="p-4 pb-3 flex items-center justify-between border-b border-slate-200/70">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Compte</div>
+              <div class="text-lg font-black text-slate-900 leading-tight">${userName}</div>
+              <div class="text-[11px] text-slate-500">${userEmail}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${photo
+                ? `<img src="${photo}" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow-sm" />`
+                : `<button type="button" id="menu-photo-btn" class="w-11 h-11 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-sky-50" title="Add photo">📷</button>`
+              }
+              <button type="button" id="menu-close-btn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold hover:bg-slate-200">✕</button>
+            </div>
+          </div>
+
+          <!-- Verify Identity Banner (matches green card in screenshot) -->
+          <div class="p-3">
+            <button type="button" id="menu-verify-btn" class="w-full p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3 text-left hover:bg-emerald-100/70 transition">
+              <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0">🛡️</div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900">Profitez de trajets plus fluides et plus sûrs</div>
+                <div class="text-xs font-bold text-emerald-700 mt-0.5">Vérifier votre identité</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Primary Menu Items -->
+          <div class="px-3 divide-y divide-slate-100">
+            <button type="button" data-menu-action="profile" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>👤</span> Profil</span><span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="payment" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>💳</span> Paiement</span><span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="help" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>❓</span> Aide</span><span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="security" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>🛡️</span> Sécurité</span><span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="places" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>📍</span> Lieux sauvegardés</span><span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="settings" class="menu-row-btn w-full py-3 px-2 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <span class="flex items-center gap-3 text-sm font-semibold text-slate-800"><span>⚙️</span> Paramètres</span><span class="text-slate-400">›</span>
+            </button>
+          </div>
+
+          <!-- Secondary Section (matches second screenshot) -->
+          <div class="p-3 mt-1 space-y-1 border-t-4 border-slate-100/80">
+            <button type="button" data-menu-action="promo" class="menu-row-btn w-full p-2.5 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🏷️</span>
+                <div><div class="text-sm font-bold text-slate-900">Promotions</div><div class="text-[11px] text-slate-500">Codes promo, offres et économies</div></div>
+              </div>
+              <span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="family" class="menu-row-btn w-full p-2.5 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🏠</span>
+                <div><div class="text-sm font-bold text-slate-900">Profil familial</div><div class="text-[11px] text-slate-500">Gérez et payez les trajets de votre famille</div></div>
+              </div>
+              <span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="business" class="menu-row-btn w-full p-2.5 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">💼</span>
+                <div><div class="text-sm font-bold text-slate-900">Profil professionnel</div><div class="text-[11px] text-slate-500">Facturez vos trajets</div></div>
+              </div>
+              <span class="text-slate-400">›</span>
+            </button>
+            <button type="button" data-menu-action="driver" class="menu-row-btn w-full p-2.5 flex items-center justify-between text-left hover:bg-sky-50/70 rounded-xl transition">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">💵</span>
+                <div><div class="text-sm font-bold text-slate-900">Gagnez de l'argent avec Hi Taxi</div><div class="text-[11px] text-slate-500">Devenez chauffeur ou livreur</div></div>
+              </div>
+              <span class="text-slate-400">›</span>
+            </button>
+          </div>
+          <div class="text-center text-[10px] font-bold text-slate-400 pb-3">Hi Taxi · v1.0.0</div>
+        </div>
+      `);
+
+      document.getElementById('menu-close-btn')?.addEventListener('click', closeModal);
+      document.getElementById('menu-verify-btn')?.addEventListener('click', () => {
+        closeModal();
+        setRole('driver');
+      });
+      document.getElementById('menu-photo-btn')?.addEventListener('click', () => {
+        closeModal();
+        openGoogleAccountPicker(state.role);
+      });
+      document.querySelectorAll('.menu-row-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.menuAction;
+          if (act === 'profile' || act === 'payment') {
+            closeModal();
+            switchTab('account');
+          } else if (act === 'driver') {
+            closeModal();
+            setRole('driver');
+            showToast('Switched to Driver Mode!', 'success');
+          } else if (act === 'settings') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Paramètres</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <button type="button" onclick="toggleTheme()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold">🌙 / ☀️ Toggle Dark & Light Mode</button>
+              <button type="button" onclick="requestNotificationPermission()" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">🔔 Enable Notifications</button>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button type="button" onclick="applyLanguage('en');closeModal();" class="py-2 rounded-xl border border-slate-200 text-xs font-bold">EN</button>
+                <button type="button" onclick="applyLanguage('fr');closeModal();" class="py-2 rounded-xl border border-slate-200 text-xs font-bold">FR</button>
+                <button type="button" onclick="applyLanguage('ar');closeModal();" class="py-2 rounded-xl border border-slate-200 text-xs font-bold">عربي</button>
+              </div>
+            </div>`);
+          } else if (act === 'security') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Sécurité &amp; SOS</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <p class="text-xs text-slate-600">En cas d'urgence en Tunisie, appelez directement :</p>
+              <a href="tel:197" class="block w-full py-2.5 rounded-xl bg-rose-600 text-white text-center text-xs font-extrabold">🚨 Police Secours (197)</a>
+              <a href="tel:190" class="block w-full py-2.5 rounded-xl bg-amber-600 text-white text-center text-xs font-extrabold">🚑 SAMU (190)</a>
+            </div>`);
+          } else if (act === 'help') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Aide &amp; Support</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <p class="text-xs text-slate-600">Hi Taxi Support — 24/7 pour les passagers et chauffeurs en Tunisie.</p>
+              <button type="button" onclick="closeModal();showToast('Support request logged!', 'success');" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Contact Support</button>
+            </div>`);
+          } else if (act === 'places') {
+            const saved = getSavedPlaces();
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Lieux sauvegardés</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="save-home-btn" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">🏠 Save Pickup as Home</button>
+                <button type="button" id="save-work-btn" class="py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold">💼 Save Dropoff as Work</button>
+              </div>
+              <div class="space-y-1.5">
+                ${saved.map(s => `<div class="p-2 rounded-xl bg-slate-50 text-xs font-semibold flex justify-between"><span>${s.label}</span><span class="text-slate-500 truncate max-w-[160px]">${s.name}</span></div>`).join('') || '<div class="text-xs text-slate-400 text-center py-2">No saved places yet.</div>'}
+              </div>
+            </div>`);
+            document.getElementById('save-home-btn')?.addEventListener('click', () => { savePlaceItem('Home', getLoc('pickup')); showToast('Home saved!', 'success'); closeModal(); });
+            document.getElementById('save-work-btn')?.addEventListener('click', () => { savePlaceItem('Work', getLoc('dropoff')); showToast('Work saved!', 'success'); closeModal(); });
+          } else if (act === 'promo') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Promotions</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <form id="promo-form" class="flex gap-2">
+                <input id="promo-input" type="text" placeholder="Ex: HITAXI10" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold uppercase" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Apply</button>
+              </form>
+            </div>`);
+            document.getElementById('promo-form')?.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const code = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+              showToast(code ? `Promo ${code} saved!` : 'Enter a valid code.', code ? 'success' : 'info');
+              closeModal();
+            });
+          } else if (act === 'family') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Profil familial</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <p class="text-xs text-slate-600">Ajoutez vos proches pour suivre et payer leurs trajets Hi Taxi.</p>
+              <button type="button" onclick="closeModal();showToast('Family profile enabled!', 'success');" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Activer</button>
+            </div>`);
+          } else if (act === 'business') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Profil professionnel</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <p class="text-xs text-slate-600">Recevez des factures PDF pour tous vos trajets professionnels.</p>
+              <button type="button" onclick="closeModal();showToast('Business profile enabled!', 'success');" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Activer</button>
+            </div>`);
+          }
+        });
       });
     }
 
@@ -3044,7 +3268,9 @@
             </button>
           </div>
           <div class="mt-2 flex items-center gap-1.5 flex-wrap">
-            <button type="button" id="toggle-rain-btn" class="px-2 py-1 rounded-full text-[10px] font-bold border transition ${state.surgeRain ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50'}">🌧 ${tr('surgeRain')}</button>
+            <span id="live-weather-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${state.surgeRain ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700 border-slate-200'}">
+              ${state.weatherLabel || '🌤 Checking live weather...'}
+            </span>
             <button type="button" id="toggle-rush-btn" class="px-2 py-1 rounded-full text-[10px] font-bold border transition ${(state.surgeRushManual !== null ? state.surgeRushManual : isClockRushHour()) ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">⏰ ${tr('surgeRush')}</button>
             ${isLateNightHour() ? `<span class="px-2 py-1 rounded-full text-[10px] font-bold bg-indigo-600 text-white">🌙 21:00+ ×1.5</span>` : ''}
           </div>
@@ -3107,12 +3333,6 @@
     }
 
     function bindBookingEvents() {
-      document.getElementById('toggle-rain-btn')?.addEventListener('click', () => {
-        state.surgeRain = !state.surgeRain;
-        syncBidDefaults();
-        showToast(getSurgeMultiplier() > 1 ? `${tr('surgeActive')} (×1.5)` : 'Standard fare (×1.0)', 'info');
-        renderPanel();
-      });
       document.getElementById('toggle-rush-btn')?.addEventListener('click', () => {
         const curr = state.surgeRushManual !== null ? state.surgeRushManual : isClockRushHour();
         state.surgeRushManual = !curr;
@@ -4816,6 +5036,7 @@
       if (nBtn) nBtn.addEventListener('click', requestNotificationPermission);
       const tBtn = document.getElementById('theme-toggle-btn');
       if (tBtn) tBtn.addEventListener('click', toggleTheme);
+      document.getElementById('top-menu-btn')?.addEventListener('click', openAppMenuDrawer);
       document.getElementById('footer-login-btn')?.addEventListener('click', () => {
         state.authStep = 'role';
         const ov = document.getElementById('auth-overlay');
@@ -4850,7 +5071,7 @@
       initEvents();
       applyLanguage(state.lang);
       renderAuthOverlay();
-      try { initMap(); setTimeout(() => { if (map) map.invalidateSize(); }, 250); } catch (e) {}
+      try { initMap(); setTimeout(() => { if (map) map.invalidateSize(); }, 250); fetchLiveWeatherForPickup(); } catch (e) {}
       window.addEventListener('resize', () => { if (map) setTimeout(() => map.invalidateSize(), 150); });
       if (window.lucide) lucide.createIcons();
     });
