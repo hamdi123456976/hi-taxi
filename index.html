@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Hi Taxi — Ride &amp; Bid across Tunisia</title>
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e0f2fe" />
   <meta name="description" content="Book instant rides or bid your fare across all 24 Tunisian governorates in Arabic, French, and English." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -454,9 +454,72 @@
     }
     /* Hide Rider/Driver switcher permanently (locked per account) */
     #role-rider-btn, #role-driver-btn { display: none !important; }
+
+    /* === ZERO-LAG INSTANT SPLASH SCREEN === */
+    #hi-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(160deg, #f2f9ff 0%, #e0f2fe 100%);
+      transition: opacity 0.28s ease;
+    }
+    #hi-splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #hi-splash img {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 14px 34px -10px rgba(14, 165, 233, 0.45);
+      border: 2px solid #ffffff;
+    }
+    #hi-splash .splash-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    #hi-splash .splash-title span { color: #0284c7; }
+    #hi-splash .splash-bar {
+      width: 120px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(14, 165, 233, 0.18);
+      overflow: hidden;
+    }
+    #hi-splash .splash-bar::after {
+      content: '';
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+      animation: splashSlide 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes splashSlide {
+      from { transform: translateX(0%); }
+      to { transform: translateX(125%); }
+    }
+
+    #map { width: 100%; height: 100%; min-height: 210px; z-index: 1; }
   </style>
 </head>
 <body class="flex flex-col overflow-hidden" style="height:100dvh;">
+
+  <!-- INSTANT ZERO-LAG SPLASH SCREEN -->
+  <div id="hi-splash" aria-label="Loading Hi Taxi">
+    <img src="data:image/png;base64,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" alt="Hi Taxi" />
+    <div class="splash-title">Hi <span>Taxi</span></div>
+    <div class="splash-bar"></div>
+  </div>
+
 
   <!-- ONBOARDING & AUTH OVERLAY -->
   <div id="auth-overlay" class="fixed inset-0 liquid-auth-bg z-[950] flex items-center justify-center p-4 overflow-y-auto">
@@ -1780,10 +1843,16 @@
     }
 
     function computeTierFare(tierId, distanceKm) {
-      const t = VEHICLE_TIERS.find(v => v.id === tierId) || VEHICLE_TIERS[0];
-      const perKm = getDynamicPerKmRate(tierId);
+      const econ = VEHICLE_TIERS.find(v => v.id === 'economy') || VEHICLE_TIERS[0];
       const nightMult = isLateNightHour() ? 1.5 : 1; // SINGLE exact ×1.5 night majoration from 21:00
-      const raw = (t.base + distanceKm * perKm) * nightMult;
+      const econFare = Math.round(((econ.base + distanceKm * getDynamicPerKmRate('economy')) * nightMult) * 2) / 2;
+      if (tierId === 'economy') return econFare;
+      if (tierId === 'moto') {
+        // Moto is ALWAYS 2.0 TND cheaper than Economy (normal car), min 1.5 TND
+        return Math.max(1.5, Number((econFare - 2).toFixed(1)));
+      }
+      const t = VEHICLE_TIERS.find(v => v.id === tierId) || econ;
+      const raw = (t.base + distanceKm * getDynamicPerKmRate(tierId)) * nightMult;
       return Math.round(raw * 2) / 2; // round to nearest 0.5 TND
     }
 
@@ -2427,9 +2496,86 @@
       document.querySelectorAll('.menu-row-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const act = btn.dataset.menuAction;
-          if (act === 'profile' || act === 'payment') {
-            closeModal();
-            switchTab('account');
+          if (act === 'profile') {
+            const u = state.user || { name: '', email: '', phone: '' };
+            const photo = (typeof docPreviewUrls !== 'undefined' && docPreviewUrls.selfie) || u.photo || '';
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-base text-slate-900">👤 Profil</h3>
+                <button type="button" id="prof-close-btn" class="font-bold text-slate-400 hover:text-slate-700">✕</button>
+              </div>
+              <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-sky-50 border border-sky-200">
+                ${photo
+                  ? `<img src="${photo}" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0" />`
+                  : `<div class="w-12 h-12 rounded-full bg-sky-600 text-white font-black text-base flex items-center justify-center shrink-0">${((u.name || u.email || 'H')[0]).toUpperCase()}</div>`
+                }
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900 truncate">${u.name || 'Hi Taxi User'}</div>
+                  <div class="text-[11px] text-slate-600 truncate">${u.email || 'Sign in with Google'}</div>
+                  <div class="text-[10px] font-bold text-sky-700 uppercase mt-0.5">${(state.role || 'rider')} · ⭐ ${state.hiPoints || 0} HiPoints</div>
+                </div>
+              </div>
+              <form id="prof-edit-form" class="space-y-2.5">
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-slate-500">Full Name</label>
+                  <input id="prof-name-input" type="text" value="${u.name || ''}" placeholder="Your full name" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-slate-500">Phone Number</label>
+                  <input id="prof-phone-input" type="tel" value="${u.phone || ''}" placeholder="+216 XX XXX XXX" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold hover:bg-sky-700 transition">Save Profile</button>
+              </form>
+            </div>`);
+            document.getElementById('prof-close-btn')?.addEventListener('click', closeModal);
+            document.getElementById('prof-edit-form')?.addEventListener('submit', (ev) => {
+              ev.preventDefault();
+              const newName = (document.getElementById('prof-name-input').value || '').trim();
+              const newPhone = (document.getElementById('prof-phone-input').value || '').trim();
+              state.user = Object.assign({}, state.user || {}, { name: newName || 'Hi Taxi User', phone: newPhone, role: state.role });
+              saveAccountToStore(state.user);
+              saveState();
+              closeModal();
+              renderPanel();
+              showToast('Profile saved!', 'success');
+            });
+          } else if (act === 'payment') {
+            openModal(`<div class="p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-base text-slate-900">💳 Paiement &amp; Banques</h3>
+                <button type="button" id="pay-close-btn" class="font-bold text-slate-400 hover:text-slate-700">✕</button>
+              </div>
+              <p class="text-[11px] text-slate-600">Choisissez votre mode ou ouvrez votre application bancaire / D17 :</p>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-pm="cash" class="mpay-sel py-2 rounded-xl border text-[11px] font-bold ${state.paymentMethod === 'cash' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">💵 Cash</button>
+                <button type="button" data-pm="card" class="mpay-sel py-2 rounded-xl border text-[11px] font-bold ${state.paymentMethod === 'card' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">💳 Card</button>
+                <button type="button" data-pm="wallet" class="mpay-sel py-2 rounded-xl border text-[11px] font-bold ${state.paymentMethod === 'wallet' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">👛 Wallet</button>
+              </div>
+              <div class="space-y-2 pt-1">
+                <a href="https://play.google.com/store/apps/details?id=tn.poste.d17" target="_blank" rel="noopener" class="w-full p-2.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between text-xs font-extrabold text-amber-900">
+                  <span>📮 D17 — La Poste Tunisienne</span><span>Open ↗</span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener" class="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between text-xs font-extrabold text-sky-900">
+                  <span>⚡ Flouci (Banques TN)</span><span>Open ↗</span>
+                </a>
+                <a href="https://konnect.network/" target="_blank" rel="noopener" class="w-full p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between text-xs font-extrabold text-indigo-900">
+                  <span>🔗 Konnect Payment</span><span>Open ↗</span>
+                </a>
+                <a href="https://www.clictopay.com/" target="_blank" rel="noopener" class="w-full p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs font-extrabold text-emerald-900">
+                  <span>🏦 ClicToPay / Carte Bancaire</span><span>Open ↗</span>
+                </a>
+              </div>
+            </div>`);
+            document.getElementById('pay-close-btn')?.addEventListener('click', closeModal);
+            document.querySelectorAll('.mpay-sel').forEach(b => {
+              b.addEventListener('click', () => {
+                state.paymentMethod = b.dataset.pm;
+                saveState();
+                showToast(`Payment set to ${state.paymentMethod.toUpperCase()}`, 'success');
+                closeModal();
+                renderPanel();
+              });
+            });
           } else if (act === 'driver') {
             closeModal();
             showToast('Log out and sign in with a Driver account to switch roles.', 'info');
@@ -2454,9 +2600,14 @@
             </div>`);
           } else if (act === 'help') {
             openModal(`<div class="p-5 space-y-3">
-              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">Aide &amp; Support</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
+              <div class="flex items-center justify-between"><h3 class="font-black text-base text-slate-900">❓ Aide &amp; Support</h3><button type="button" onclick="closeModal()" class="font-bold text-slate-400">✕</button></div>
               <p class="text-xs text-slate-600">Hi Taxi Support — 24/7 pour les passagers et chauffeurs en Tunisie.</p>
-              <button type="button" onclick="closeModal();showToast('Support request logged!', 'success');" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Contact Support</button>
+              <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Numéro Support</div>
+                <div class="text-xl font-black text-sky-700 font-mono mt-0.5">+216 22 580 543</div>
+              </div>
+              <a href="tel:22580543" class="block w-full py-2.5 rounded-xl bg-sky-600 text-white text-center text-xs font-extrabold">📞 Call 22 580 543</a>
+              <a href="https://wa.me/21622580543" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-600 text-white text-center text-xs font-extrabold">💬 WhatsApp Support</a>
             </div>`);
           } else if (act === 'places') {
             const saved = getSavedPlaces();
@@ -2587,10 +2738,23 @@
       const url = kind === 'satellite'
         ? 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
         : 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}';
+      const fallbackUrl = kind === 'satellite'
+        ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+        : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
+      let switchedFallback = false;
       baseLayer = L.tileLayer(url, {
         maxZoom: 20,
         attribution: '&copy; Google Maps'
       }).addTo(map);
+      baseLayer.on('tileerror', () => {
+        if (switchedFallback) return;
+        switchedFallback = true;
+        if (baseLayer && map) map.removeLayer(baseLayer);
+        baseLayer = L.tileLayer(fallbackUrl, {
+          maxZoom: 19,
+          attribution: '&copy; Esri'
+        }).addTo(map);
+      });
     }
 
     function updateMapModeButtons() {
@@ -3151,14 +3315,8 @@
           : 'mobile-nav-btn flex flex-col items-center justify-center gap-0.5 px-4 py-1 text-[11px] font-semibold text-slate-400';
       });
 
-      const rBtn = null;
-      const dBtn = null;
-      rBtn.className = state.role === 'rider'
-        ? 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm'
-        : 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-800';
-      dBtn.className = state.role === 'driver'
-        ? 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-sky-600 text-white shadow-sm'
-        : 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-800';
+      const _rb = document.getElementById('hdr-role-lock-badge');
+      if (_rb) _rb.textContent = (state.role || 'rider').toUpperCase();
 
       const pickBar = document.getElementById('map-pick-bar');
       if (pickBar) pickBar.style.display = (state.role === 'rider' && state.rideStage === 'booking') ? 'flex' : 'none';
@@ -5112,16 +5270,30 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
+      const hideSplash = () => {
+        const sp = document.getElementById('hi-splash');
+        if (sp && !sp.classList.contains('hide')) {
+          sp.classList.add('hide');
+          setTimeout(() => sp.remove(), 300);
+        }
+      };
+      // Guaranteed splash dismiss even if an external CDN is slow
+      setTimeout(hideSplash, 1500);
+      try { loadState(); } catch (e) { console.error(e); }
       try { if (localStorage.getItem('hi_taxi_dark') === '1') applyTheme(true); } catch (e) {}
-      syncBidDefaults();
-      initEvents();
-      applyLanguage(state.lang);
-      renderAuthOverlay();
-      try { initMap(); setTimeout(() => { if (map) map.invalidateSize(); }, 250); fetchLiveWeatherForPickup(); } catch (e) {}
+      try { syncBidDefaults(); } catch (e) { console.error(e); }
+      try { initEvents(); } catch (e) { console.error(e); }
+      try { applyLanguage(state.lang); } catch (e) { console.error(e); }
+      try { renderAuthOverlay(); } catch (e) { console.error(e); }
+      requestAnimationFrame(() => setTimeout(hideSplash, 200));
+      setTimeout(() => {
+        try { initMap(); if (map) setTimeout(() => map.invalidateSize(), 200); } catch (e) {}
+        try { fetchLiveWeatherForPickup(); } catch (e) {}
+      }, 260);
       window.addEventListener('resize', () => { if (map) setTimeout(() => map.invalidateSize(), 150); });
-      const _rb = document.getElementById('hdr-role-lock-badge'); if (_rb) _rb.textContent = (state.role || 'rider').toUpperCase();
-      if (window.lucide) lucide.createIcons();
+      const _rb = document.getElementById('hdr-role-lock-badge');
+      if (_rb) _rb.textContent = (state.role || 'rider').toUpperCase();
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     });
   </script>
   <script>
