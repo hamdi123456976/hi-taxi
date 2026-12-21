@@ -4,15 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Hi Taxi — Ride &amp; Bid across Tunisia</title>
-  <meta name="theme-color" content="#e0f2fe" />
-  <meta name="description" content="Book instant rides or bid your fare across all 24 Tunisian governorates in Arabic, French, and English." />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Hi Taxi" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -297,6 +288,39 @@
       font-size: 14px;
       transition: transform 0.2s linear;
     }
+    .map-nav-car-wrap {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: transform 0.6s linear;
+    }
+    .map-nav-car-halo {
+      position: absolute; inset: 0; border-radius: 9999px;
+      background: rgba(14, 165, 233, 0.25);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      animation: navPulse 1.8s ease-out infinite;
+    }
+    .map-nav-car-core {
+      position: relative; z-index: 2;
+      width: 32px; height: 32px; border-radius: 9999px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 5px 16px rgba(2, 132, 199, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; line-height: 1;
+    }
+    @keyframes navPulse {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .map-rider-target {
+      width: 34px; height: 34px; border-radius: 9999px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; line-height: 1;
+    }
     .map-car-active {
       background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 60%, #0284c7 100%);
       width: 34px; height: 34px;
@@ -418,9 +442,9 @@
     }
     @media (max-width: 1023px) {
       #map-section, section.relative.w-full {
-        height: 36dvh !important;
-        min-height: 210px !important;
-        max-height: 310px !important;
+        height: 48dvh !important;
+        min-height: 290px !important;
+        max-height: 440px !important;
       }
       #side-panel {
         flex: 1 1 0% !important;
@@ -510,6 +534,7 @@
 
     #map { width: 100%; height: 100%; min-height: 210px; z-index: 1; }
   </style>
+  <link rel="manifest" href="./manifest.json" />
 </head>
 <body class="flex flex-col overflow-hidden" style="height:100dvh;">
 
@@ -2061,16 +2086,8 @@
         return;
       }
       const btn = document.getElementById('gps-pickup-btn');
-      if (gpsWatchId !== null) {
-        navigator.geolocation.clearWatch(gpsWatchId);
-        gpsWatchId = null;
-        if (btn) btn.classList.remove('gps-live-active');
-        showToast('Live GPS tracking paused.', 'info');
-        return;
-      }
-      showToast('Starting live GPS tracking...', 'info');
-      let firstGpsFix = true;
-      gpsWatchId = navigator.geolocation.watchPosition(
+      showToast('Getting your exact location...', 'info');
+      navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
@@ -2078,29 +2095,31 @@
           state.pickupCustom = {
             id: 'gps-live',
             name: `My Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
-            zone: 'Live GPS',
+            zone: 'GPS',
             lat,
             lng
           };
-          // Drop glowing blue My Location dot + accuracy ring & zoom map immediately
-          showMyLocationOnMap(lat, lng, pos.coords.accuracy, firstGpsFix);
-          if (firstGpsFix) fetchLiveWeatherForPickup();
+          // Update the map ONCE (no every-second refreshes)
+          showMyLocationOnMap(lat, lng, pos.coords.accuracy, true);
           updateMapRoute(false);
-          if (firstGpsFix) {
-            reverseGeocodeLabel(lat, lng).then(addr => { if (state.pickupCustom && state.pickupCustom.id === 'gps-live') { state.pickupCustom.name = addr; const mi = document.getElementById('pickup-manual-input'); if (mi) mi.value = addr; } });
-            showToast('Map updated: My Location & Dropoff shown!', 'success');
-            if (state.tab === 'ride' && state.role === 'rider') renderPanel();
-            firstGpsFix = false;
-          }
+          fetchLiveWeatherForPickup();
+          reverseGeocodeLabel(lat, lng).then(addr => {
+            if (state.pickupCustom && state.pickupCustom.id === 'gps-live') {
+              state.pickupCustom.name = addr;
+              const mi = document.getElementById('pickup-manual-input');
+              if (mi) mi.value = addr;
+            }
+          });
           const pill = document.getElementById('pill-rate-live');
           if (pill) pill.textContent = `${getDynamicPerKmRate().toFixed(3)} DT/km${isLateNightHour() ? ' · 🌙 ×1.5' : ''}`;
+          showToast('My Location pinned on map!', 'success');
+          if (state.tab === 'ride' && state.role === 'rider') renderPanel();
         },
         () => {
-          gpsWatchId = null;
           if (btn) btn.classList.remove('gps-live-active');
-          useMyGpsLocation();
+          showToast('Could not get GPS location. Check phone location permission.', 'error');
         },
-        { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
+        { enableHighAccuracy: true, maximumAge: 15000, timeout: 12000 }
       );
     }
 
@@ -2161,6 +2180,159 @@
     function stopBoardingTimer() {
       if (boardingTimerId) { clearInterval(boardingTimerId); boardingTimerId = null; }
     }
+
+    // Mini Car Route Tracker for Driver (Heading to Rider / In Trip)
+    let driverNavLine = null;
+    let driverNavCasing = null;
+    let driverNavMarker = null;
+    let driverNavTargetPin = null;
+    let driverNavCoords = [];
+    let driverNavTimer = null;
+    let driverNavIdx = 0;
+
+    function stopDriverNavTimer() {
+      if (driverNavTimer) { clearInterval(driverNavTimer); driverNavTimer = null; }
+    }
+
+    function clearDriverNavLayer() {
+      stopDriverNavTimer();
+      if (map) {
+        if (driverNavLine) { map.removeLayer(driverNavLine); driverNavLine = null; }
+        if (driverNavCasing) { map.removeLayer(driverNavCasing); driverNavCasing = null; }
+        if (driverNavMarker) { map.removeLayer(driverNavMarker); driverNavMarker = null; }
+        if (driverNavTargetPin) { map.removeLayer(driverNavTargetPin); driverNavTargetPin = null; }
+      }
+      driverNavCoords = [];
+      driverNavIdx = 0;
+    }
+
+    function interpolateCoords(a, b, steps = 28) {
+      const out = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        out.push([a.lat + (b.lat - a.lat) * t, a.lng + (b.lng - a.lng) * t]);
+      }
+      return out;
+    }
+
+    function calcBearingDeg(lat1, lng1, lat2, lng2) {
+      const dLon = (lng2 - lng1) * Math.PI / 180;
+      const y = Math.sin(dLon) * Math.cos(lat2 * Math.PI / 180);
+      const x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180)
+              - Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos(dLon);
+      return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+    }
+
+    function makeMiniCarIcon(isMoto, label) {
+      const emoji = isMoto ? '🛵' : '🚗';
+      return L.divIcon({
+        className: '',
+        html: `<div class="map-nav-car-wrap" title="${label || 'Driver'}"><div class="map-nav-car-halo"></div><div class="map-nav-car-core">${emoji}</div></div>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20]
+      });
+    }
+
+    function haversineKmSimple(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    async function startDriverNavToTarget(startPos, targetPos, mode) {
+      if (!map || !startPos || !targetPos) return;
+      clearDriverNavLayer();
+
+      const isMoto = state.driverKind === 'moto';
+      const targetEmoji = mode === 'to_pickup' ? '👤' : '🏁';
+
+      // Target pin (Rider Pickup or Dropoff)
+      driverNavTargetPin = L.marker([targetPos.lat, targetPos.lng], {
+        icon: L.divIcon({
+          className: '',
+          html: `<div class="map-rider-target" style="${mode === 'in_trip' ? 'background:linear-gradient(135deg,#0f172a,#334155);' : ''}">${targetEmoji}</div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17]
+        })
+      }).addTo(map).bindTooltip(mode === 'to_pickup' ? (state.driverRide?.riderName || 'Rider') : (state.driverRide?.dropoffName || 'Destination'), { direction: 'top', offset: [0, -14] });
+
+      // Initial fallback straight route so mini car shows instantly (0 lag)
+      let coords = interpolateCoords(startPos, targetPos, 28);
+      try {
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${startPos.lng},${startPos.lat};${targetPos.lng},${targetPos.lat}?overview=full&geometries=geojson`);
+        const data = await res.json();
+        const route = data && data.routes && data.routes[0];
+        if (route && route.geometry && Array.isArray(route.geometry.coordinates) && route.geometry.coordinates.length > 2) {
+          coords = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+        }
+      } catch (e) { /* keep smooth fallback route */ }
+
+      // Guard if driver cancelled while fetching
+      if (!state.driverRide || (mode === 'to_pickup' && state.driverRide.status !== 'to_pickup') || (mode === 'in_trip' && state.driverRide.status !== 'in_trip')) {
+        return;
+      }
+
+      driverNavCoords = coords;
+      driverNavIdx = 0;
+
+      const lineColor = mode === 'to_pickup' ? '#0284c7' : '#059669';
+      driverNavCasing = L.polyline(coords, {
+        color: '#ffffff',
+        weight: 9,
+        opacity: 0.9,
+        lineJoin: 'round',
+        lineCap: 'round'
+      }).addTo(map);
+      driverNavLine = L.polyline(coords, {
+        color: lineColor,
+        weight: 5,
+        opacity: 0.95,
+        dashArray: mode === 'to_pickup' ? '10, 8' : null,
+        lineJoin: 'round',
+        lineCap: 'round'
+      }).addTo(map);
+
+      driverNavMarker = L.marker(coords[0], {
+        icon: makeMiniCarIcon(isMoto, isMoto ? 'Moto' : 'Mini Car'),
+        zIndexOffset: 1000
+      }).addTo(map);
+
+      // Fit full path between mini car and rider once
+      map.fitBounds(driverNavLine.getBounds(), { padding: [55, 55], maxZoom: 15 });
+
+      const updateHud = (idx) => {
+        const cur = coords[Math.min(idx, coords.length - 1)];
+        const remKm = haversineKmSimple(cur[0], cur[1], targetPos.lat, targetPos.lng);
+        const etaMin = Math.max(1, Math.ceil((remKm / 0.45)));
+        const etaEl = document.getElementById('drv-nav-eta');
+        const distEl = document.getElementById('drv-nav-dist');
+        if (etaEl) etaEl.textContent = remKm < 0.08 ? 'Arrived!' : `${etaMin} min`;
+        if (distEl) distEl.textContent = `${remKm.toFixed(2)} km`;
+      };
+      updateHud(0);
+
+      // Smoothly move the mini car along the route without redrawing the whole map
+      const stepSize = Math.max(1, Math.ceil(coords.length / 26));
+      driverNavTimer = setInterval(() => {
+        if (!state.driverRide || !driverNavMarker || driverNavCoords.length < 2) {
+          stopDriverNavTimer();
+          return;
+        }
+        driverNavIdx = Math.min(driverNavCoords.length - 1, driverNavIdx + stepSize);
+        const pos = driverNavCoords[driverNavIdx];
+        driverNavMarker.setLatLng(pos);
+        updateHud(driverNavIdx);
+        if (driverNavIdx >= driverNavCoords.length - 1) {
+          stopDriverNavTimer();
+          if (state.driverRide.status === 'to_pickup') {
+            showToast('Mini car reached the rider pickup point!', 'success');
+          }
+        }
+      }, 950);
+    }
     function triggerDriverIncomingPreview() {
       if (!state.driverOnline) {
         showToast('Switch to ONLINE mode first to receive rides.', 'info');
@@ -2178,6 +2350,8 @@
         pickupLat: p.lat,
         pickupLng: p.lng,
         dropoffName: d.name,
+        dropoffLat: d.lat,
+        dropoffLng: d.lng,
         fare: fare,
         waitSec: 180
       };
@@ -4489,13 +4663,22 @@
               <button type="button" id="drv-refuse-btn" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">✖ Refuser</button>
             </div>
           ` : state.driverRide.status === 'to_pickup' ? `
-            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1 text-xs">
-              <div class="font-extrabold text-slate-900">Heading to pickup: ${state.driverRide.riderName}</div>
-              <div>📞 ${state.driverRide.riderPhone}</div>
+            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-extrabold text-slate-900">${state.driverKind === 'moto' ? '🛵' : '🚗'} Heading to: ${state.driverRide.riderName}</div>
+                <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-black" id="drv-nav-eta">...</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-sky-800">
+                <span>📞 ${state.driverRide.riderPhone}</span>
+                <span id="drv-nav-dist" class="font-mono">-- km</span>
+              </div>
               <div>📍 ${state.driverRide.pickupName}</div>
               <div class="text-[10px] font-bold text-slate-500">🔒 Destination &amp; price unlock after starting trip.</div>
             </div>
-            <button type="button" id="drv-arrived-btn" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📍 Arrivé</button>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${state.driverRide.pickupLat},${state.driverRide.pickupLng}&travelmode=driving" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold text-center">🗺 Google Maps ↗</a>
+              <button type="button" id="drv-arrived-btn" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📍 Arrivé</button>
+            </div>
           ` : state.driverRide.status === 'arrived' ? `
             <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1 text-xs">
               <div class="font-extrabold text-emerald-800">Arrived! Rider boarding timer:</div>
@@ -4694,17 +4877,27 @@
       document.getElementById('drv-accept-btn')?.addEventListener('click', () => {
         if (!state.driverRide) return;
         state.driverRide.status = 'to_pickup';
-        showToast('Ride accepted! Follow the map to the rider.', 'success');
+        const target = { lat: state.driverRide.pickupLat, lng: state.driverRide.pickupLng };
+        const startPos = (state.myLocation && typeof state.myLocation.lat === 'number')
+          ? { lat: state.myLocation.lat, lng: state.myLocation.lng }
+          : { lat: target.lat + 0.0085, lng: target.lng - 0.0095 };
+        startDriverNavToTarget(startPos, target, 'to_pickup');
+        showToast('Ride accepted! Follow the mini car on the map.', 'success');
         renderPanel();
       });
       document.getElementById('drv-refuse-btn')?.addEventListener('click', () => {
         stopBoardingTimer();
+        clearDriverNavLayer();
         state.driverRide = null;
         showToast('Ride refused.', 'info');
         renderPanel();
       });
       document.getElementById('drv-arrived-btn')?.addEventListener('click', () => {
         if (!state.driverRide) return;
+        stopDriverNavTimer();
+        if (driverNavMarker && state.driverRide.pickupLat) {
+          driverNavMarker.setLatLng([state.driverRide.pickupLat, state.driverRide.pickupLng]);
+        }
         state.driverRide.status = 'arrived';
         state.driverRide.waitSec = 180;
         sendSystemNotification('Hi Taxi', 'Votre chauffeur est arrivé ! Vous avez 3 min pour monter.', { allowOffline: true, tag: 'driver-arrived-3m' });
@@ -4722,11 +4915,19 @@
         if (!state.driverRide) return;
         stopBoardingTimer();
         state.driverRide.status = 'in_trip';
+        if (state.driverRide.pickupLat && state.driverRide.dropoffLat) {
+          startDriverNavToTarget(
+            { lat: state.driverRide.pickupLat, lng: state.driverRide.pickupLng },
+            { lat: state.driverRide.dropoffLat, lng: state.driverRide.dropoffLng },
+            'in_trip'
+          );
+        }
         showToast('Course started! Destination & price unlocked.', 'success');
         renderPanel();
       });
       document.getElementById('drv-finish-trip-btn')?.addEventListener('click', () => {
         if (!state.driverRide) return;
+        clearDriverNavLayer();
         const fare = state.driverRide.fare || 0;
         state.driverGrossToday = (state.driverGrossToday || 0) + fare;
         state.hiPoints = (state.hiPoints || 0) + 10;
@@ -5010,6 +5211,19 @@
                 <div>
                   <label class="text-[11px] font-bold text-slate-600">${tr('plateNum')}</label>
                   <input id="auth-plate" type="text" placeholder="229 TN 4812" class="w-full mt-1 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-mono" />
+                  <div class="grid grid-cols-5 gap-1.5 mt-2">
+                    <div class="col-span-3">
+                      <label class="text-[10px] font-bold uppercase text-slate-500">Car Model / Type</label>
+                      <input id="auth-car-model" type="text" placeholder="e.g. Renault Symbol, i20" class="w-full mt-0.5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                    </div>
+                    <div class="col-span-2">
+                      <label class="text-[10px] font-bold uppercase text-slate-500">Tier</label>
+                      <select id="auth-car-tier" class="w-full mt-0.5 px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="economy">Economy</option>
+                        <option value="comfort">Comfort</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
                 ` : ''}
 
@@ -5186,7 +5400,9 @@
             role: state.pendingRole,
             provider: pLabel,
             carType: state.pendingRole === 'driver' ? state.driverKind : null,
-            plate: state.pendingRole === 'driver' ? (document.getElementById('auth-plate')?.value.trim() || '') : null
+            plate: state.pendingRole === 'driver' ? (document.getElementById('auth-plate')?.value.trim() || '') : null,
+            carModel: state.pendingRole === 'driver' ? (document.getElementById('auth-car-model')?.value.trim() || 'Standard Car') : null,
+            carTier: state.pendingRole === 'driver' ? (document.getElementById('auth-car-tier')?.value || 'economy') : null
           };
           state.user = user;
           state.role = user.role;
