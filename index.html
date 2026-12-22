@@ -1304,10 +1304,207 @@
       color: #f8fafc !important;
     }
 
+  
+    /* User requested removal of bottom km / DT-per-km bar on the map */
+    #map-stats-pill { display: none !important; }
+  
+    /* === MOBILE SCROLL UNLOCK & ZERO-LAG 60FPS FIX === */
+    html, body {
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 1023px) {
+      body {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+      }
+      main {
+        flex: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: calc(100dvh - 52px) !important;
+      }
+      #side-panel {
+        flex: none !important;
+        height: auto !important;
+        min-height: 52dvh !important;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
+        touch-action: pan-y !important;
+        padding-bottom: 110px !important; /* Always clear bottom nav & footer buttons */
+      }
+      body.indrive-driver-radar #side-panel,
+      body.indrive-driver-stats #side-panel {
+        height: auto !important;
+        overflow: visible !important;
+        padding-bottom: 100px !important;
+      }
+      body.indrive-driver-radar .ht-radar-wrap {
+        min-height: 250px !important;
+        height: auto !important;
+      }
+      /* Keep bottom nav fixed cleanly at bottom so content scrolls smoothly underneath */
+      #driver-bottom-nav,
+      nav.glass-mobile-nav {
+        position: fixed !important;
+        left: 0; right: 0; bottom: 0;
+        z-index: 500 !important;
+      }
+      /* Map height comfortable so user always sees the sheet & can scroll right down */
+      body:not(.indrive-driver-radar):not(.indrive-driver-stats):not(.indrive-driver-active) section.relative {
+        height: 44dvh !important;
+        min-height: 260px !important;
+        max-height: 380px !important;
+      }
+      body.indrive-driver-radar section.relative,
+      body.indrive-driver-stats section.relative {
+        height: 38dvh !important;
+        min-height: 220px !important;
+      }
+    }
+
+    /* Kill expensive backdrop-filter blur on Android WebView for silky 60fps scrolling */
+    .glass-header,
+    .glass-panel,
+    .glass-mobile-nav,
+    .glass-segmented,
+    .glass-pill,
+    .glass-auth-card,
+    .ht-modal-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Ensure modals always scroll smoothly on phone */
+    #ht-route-modal .ht-modal-card,
+    #ht-driver-setup-modal .ht-modal-card,
+    #ht-settings-modal .ht-modal-card,
+    #ht-security-modal .ht-modal-card,
+    #ht-levels-modal .ht-modal-card,
+    #ht-earnings-modal .ht-modal-card,
+    #ht-history-modal .ht-modal-card {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+    }
+    .ht-radar-blip {
+      animation: none !important; /* Reduce continuous repaints on low-end Android phones */
+      opacity: 0.9 !important;
+    }
+
+  
+    /* === GUARANTEED SCROLL ON MOBILE, APK, DESKTOP & CANVAS === */
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      main {
+        height: calc(100dvh - 52px) !important;
+        overflow: hidden !important;
+      }
+      #side-panel {
+        height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        min-height: 0 !important;
+      }
+      section.relative {
+        height: 100% !important;
+      }
+    }
+    @media (max-width: 1023px) {
+      html {
+        overflow-y: scroll !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      body {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: visible !important;
+      }
+      main {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #side-panel {
+        height: auto !important;
+        overflow: visible !important;
+        padding-bottom: 120px !important;
+      }
+    }
+    #auth-overlay {
+      align-items: flex-start !important;
+      padding-top: max(16px, env(safe-area-inset-top, 16px)) !important;
+      padding-bottom: max(24px, env(safe-area-inset-bottom, 24px)) !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    #auth-card {
+      margin: auto 0 !important;
+    }
+
+  
+    /* === FIX SCROLL-UP PERMANENTLY (Single Scroll Container, No Negative-Margin Map Trap, Clean Auth Top) === */
+    @media (max-width: 1023px) {
+      html {
+        overflow-y: visible !important;
+        height: auto !important;
+      }
+      body {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+        overscroll-behavior-y: auto !important;
+      }
+      header.glass-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 600 !important;
+      }
+      main {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      section.relative {
+        margin-bottom: 0 !important;
+        z-index: 1 !important;
+      }
+      #side-panel {
+        margin-top: 0 !important;
+        border-radius: 0 !important;
+        z-index: 2 !important;
+        height: auto !important;
+        overflow: visible !important;
+        touch-action: pan-y !important;
+        padding-bottom: 110px !important;
+      }
+    }
+
+    /* Fix auth-overlay flexbox top-clipping so you can ALWAYS scroll back up to the top */
+    #auth-overlay {
+      display: block !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding: max(18px, env(safe-area-inset-top, 18px)) 14px max(36px, env(safe-area-inset-bottom, 36px)) !important;
+    }
+    #auth-card {
+      margin: 0 auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json" />
 </head>
-<body class="indrive-dark" class="flex flex-col overflow-hidden" style="height:100dvh;">
+<body class="indrive-dark flex flex-col" style="min-height:100dvh;">
 
   <!-- INSTANT ZERO-LAG SPLASH SCREEN -->
   <div id="hi-splash" aria-label="Loading Hi Taxi">
@@ -1323,7 +1520,7 @@
       <button type="button" data-wtheme="light">☀️ Clair</button>
       <button type="button" data-wtheme="dark">🌙 Sombre</button>
     </div>
-    <div id="auth-card" class="glass-auth-card rounded-[28px] max-w-md w-full overflow-hidden animate-in">
+    <div id="auth-card" class="glass-auth-card rounded-[28px] max-w-md w-full max-h-[92dvh] overflow-y-auto animate-in" style="-webkit-overflow-scrolling:touch;">
       <!-- Dynamic Auth Content -->
     </div>
   </div>
@@ -1380,7 +1577,7 @@
   </header>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+  <main class="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden relative" style="min-height:0;-webkit-overflow-scrolling:touch;">
 
     <!-- LEFT PANEL: RIDE / ACTIVITY / ACCOUNT / DRIVER -->
     <aside id="side-panel" class="w-full lg:w-[430px] xl:w-[450px] glass-panel border-t lg:border-t-0 lg:border-r flex flex-col order-2 lg:order-1 overflow-y-auto custom-scrollbar z-20 flex-1 lg:flex-none shadow-lg lg:shadow-none">
@@ -4734,6 +4931,53 @@
     }
     document.addEventListener('DOMContentLoaded', wireRouteModal);
 
+    // === Route & Ride Confirmation Buttons ===
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('ht-rm-confirm-btn')?.addEventListener('click', () => {
+        const pv = (document.getElementById('ht-rm-pickup')?.value || '').trim();
+        const dv = (document.getElementById('ht-rm-dropoff')?.value || '').trim();
+        if (!pv && !state.pickupCustom) {
+          showToast('Entrez le lieu de départ (Pickup) !', 'info');
+          return;
+        }
+        if (!dv && !state.dropoffCustom) {
+          showToast('Entrez la destination (Dropoff) !', 'info');
+          return;
+        }
+        if (pv && !state.pickupCustom) {
+          const curP = getLoc('pickup');
+          state.pickupCustom = { lat: curP.lat, lng: curP.lng, name: pv, zone: curP.zone || 'Tunis' };
+        }
+        if (dv && !state.dropoffCustom) {
+          const curD = getLoc('dropoff');
+          state.dropoffCustom = { lat: curD.lat, lng: curD.lng, name: dv, zone: curD.zone || 'Tunis' };
+        }
+        document.getElementById('ht-route-modal')?.classList.add('hidden');
+        syncBidDefaults();
+        if (typeof updateMapRoute === 'function') updateMapRoute(true);
+        renderPanel();
+        showToast('Itinéraire confirmé ! Appuyez sur Confirmer pour commander.', 'success');
+      });
+
+      document.body.addEventListener('click', (e) => {
+        if (!e.target.closest('#ht-confirm-ride-cta')) return;
+        const pLoc = getLoc('pickup');
+        const dLoc = getLoc('dropoff');
+        if (!pLoc || !dLoc) {
+          openRouteSearchModal();
+          return;
+        }
+        if (typeof updateMapRoute === 'function') updateMapRoute(true);
+        const bookBtn = document.getElementById('instant-book-btn') || document.getElementById('start-bid-btn');
+        if (bookBtn) {
+          bookBtn.click();
+        } else {
+          showToast(`Confirmé: ${pLoc.name} → ${dLoc.name}`, 'success');
+        }
+      });
+    });
+
+
     
     // === 10-Tier Hi Taxi Level System (Iron -> Bronze -> Silver -> Gold -> Émeraude -> Saphir -> Rubis -> Platine -> Diamond -> Légende) ===
     const HT_LEVEL_TIERS = [
@@ -5305,6 +5549,35 @@
             </button>`;
           }).join('')}
         </div>
+
+        <!-- Prominent Route Confirmation Button (Hi Taxi Sky-Blue) -->
+        ${(() => {
+          const pLoc = getLoc('pickup');
+          const dLoc = getLoc('dropoff');
+          if (!pLoc || !dLoc) return '';
+          const m = (typeof computeRouteMetrics === 'function') ? computeRouteMetrics(pLoc, dLoc) : { distanceKm: 0, durationMin: 0 };
+          const selTier = state.tierId || 'economy';
+          const estFare = (typeof computeTierFare === 'function') ? computeTierFare(selTier, m.distanceKm || 3) : 0;
+          const stripObj = (typeof HT_VIDEO_STRIP_TIERS !== 'undefined')
+            ? (HT_VIDEO_STRIP_TIERS.find(x => x.id === (state.selectedStripTier || selTier)) || HT_VIDEO_STRIP_TIERS[0])
+            : { emoji: '🚕', label: 'Eco' };
+          return `
+            <div class="ht-dark-card p-3 rounded-2xl bg-[#1c1c20] border border-sky-500/45 space-y-2 shadow-lg">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-black text-white truncate">📍 ${pLoc.name} → ${dLoc.name}</div>
+                  <div class="text-[10px] text-slate-400 font-semibold">${stripObj.emoji} ${stripObj.label} · ${(m.distanceKm || 0).toFixed(1)} km · ~${m.durationMin || 0} min</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base font-black text-sky-400">${estFare.toFixed(2)}</div>
+                  <div class="text-[9px] font-bold text-slate-400 uppercase">TND</div>
+                </div>
+              </div>
+              <button type="button" id="ht-confirm-ride-cta" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                ✓ Confirmer Pickup &amp; Dropoff
+              </button>
+            </div>`;
+        })()}
 
         <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200/80 relative">
           <div class="flex items-start gap-2.5">
@@ -7582,6 +7855,9 @@
         <button type="button" data-rmtab="saved" class="ht-rm-tab flex-1 py-2 rounded-full text-xs font-extrabold bg-white/10 text-slate-300">Enregistré</button>
       </div>
       <div id="ht-rm-list" class="space-y-1.5 overflow-y-auto max-h-[42dvh] pr-0.5"></div>
+      <button type="button" id="ht-rm-confirm-btn" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition shrink-0">
+        ✓ Confirmer l'itinéraire
+      </button>
     </div>
   </div>
 
